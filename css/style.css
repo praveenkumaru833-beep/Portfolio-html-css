@@ -13,28 +13,29 @@
 
 :root {
   --bg-deep: #05070D;
-  --bg-panel: rgba(10, 16, 30, 0.72);
-  --bg-panel-solid: #0A101E;
-  --bg-subpanel: rgba(5, 7, 13, 0.72);
+  --bg-panel: rgba(11, 17, 30, 0.88);
+  --bg-panel-solid: #0B111E;
+  --bg-subpanel: rgba(7, 11, 20, 0.82);
   --stark-red: #B5121B;
-  --stark-red-glow: rgba(181, 18, 27, 0.45);
+  --stark-red-glow: rgba(181, 18, 27, 0.36);
   --stark-gold: #D4A843;
-  --stark-gold-glow: rgba(212, 168, 67, 0.35);
+  --stark-gold-glow: rgba(212, 168, 67, 0.3);
   --arc-blue: #00D9FF;
-  --arc-blue-soft: rgba(0, 217, 255, 0.12);
-  --arc-blue-glow: rgba(0, 217, 255, 0.42);
+  --arc-blue-soft: rgba(0, 217, 255, 0.1);
+  --arc-blue-glow: rgba(0, 217, 255, 0.34);
   --text-white: #FFFFFF;
-  --text-soft: #B8CBE0;
-  --text-muted: #7288A4;
-  --border-hud: rgba(0, 217, 255, 0.24);
+  --text-soft: #C6D4E6;
+  --text-muted: #8499B5;
+  --border-hud: rgba(0, 217, 255, 0.22);
+  --border-subtle: rgba(148, 163, 184, 0.16);
   --border-gold: rgba(212, 168, 67, 0.35);
 
-  --font-display: 'Orbitron', 'Rajdhani', sans-serif;
-  --font-hud: 'Rajdhani', 'Inter', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-hud: 'Orbitron', 'Plus Jakarta Sans', sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --container: 1140px;
+  --container: 1120px;
   --ease-hud: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -70,7 +71,7 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   Dynamic Background Layers (Canvas, Moving Holo Grid, Parallax, Cursor Light)
+   Dynamic Background Layers (Dotted Water Wave, Subtle Glow, Cursor Light)
    ========================================================================== */
 
 .stark-bg-canvas {
@@ -82,224 +83,34 @@ textarea:focus-visible {
   pointer-events: none;
 }
 
-.holo-grid {
-  position: fixed;
-  inset: -40px;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(0, 217, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 217, 255, 0.055) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(circle at 50% 42%, rgba(0, 0, 0, 0.9), transparent 85%);
-  -webkit-mask-image: radial-gradient(circle at 50% 42%, rgba(0, 0, 0, 0.9), transparent 85%);
-  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
-  animation: grid-drift 28s linear infinite;
-}
-
-@keyframes grid-drift {
-  0% { background-position: 0 0, 0 0; }
-  100% { background-position: 56px 56px, 56px 56px; }
-}
-
 .energy-veil {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 55% 45% at 82% 24%, rgba(0, 217, 255, 0.14), transparent 70%),
-    radial-gradient(ellipse 45% 40% at 14% 78%, rgba(181, 18, 27, 0.14), transparent 72%),
-    radial-gradient(ellipse 40% 35% at 86% 84%, rgba(212, 168, 67, 0.08), transparent 70%);
+    radial-gradient(ellipse 52% 42% at 84% 22%, rgba(0, 217, 255, 0.09), transparent 72%),
+    radial-gradient(ellipse 42% 38% at 14% 80%, rgba(181, 18, 27, 0.08), transparent 72%),
+    radial-gradient(ellipse 38% 34% at 86% 86%, rgba(212, 168, 67, 0.06), transparent 70%);
 }
 
 .cursor-light {
   position: fixed;
   top: 0;
   left: 0;
-  width: 420px;
-  height: 420px;
+  width: 380px;
+  height: 380px;
   border-radius: 50%;
   pointer-events: none;
   z-index: 1;
-  background: radial-gradient(circle, rgba(0, 217, 255, 0.11) 0%, rgba(181, 18, 27, 0.04) 40%, transparent 70%);
-  transform: translate3d(calc(var(--mx, -500px) - 210px), calc(var(--my, -500px) - 210px), 0);
+  background: radial-gradient(circle, rgba(0, 217, 255, 0.08) 0%, transparent 68%);
+  transform: translate3d(calc(var(--mx, -500px) - 190px), calc(var(--my, -500px) - 190px), 0);
   transition: opacity 0.3s ease;
 }
 
 /* ==========================================================================
-   Iron Man Mask Opening Animation & Scroll Progress
+   Scroll Progress Bar
    ========================================================================== */
-
-.mask-intro {
-  position: fixed;
-  inset: 0;
-  z-index: 500;
-  background: radial-gradient(circle at 50% 45%, #0c172b 0%, #05070D 68%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  transition: opacity 0.65s ease, transform 0.7s var(--ease-hud), visibility 0.65s ease;
-}
-
-.mask-intro.is-done {
-  opacity: 0;
-  visibility: hidden;
-  transform: scale(1.14);
-  pointer-events: none;
-}
-
-.mask-stage {
-  position: relative;
-  width: min(360px, 84vw);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-  text-align: center;
-}
-
-.mask-reticle {
-  position: relative;
-  width: 240px;
-  height: 260px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.mask-svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 0 28px rgba(0, 217, 255, 0.25));
-}
-
-.mask-ring-outer {
-  transform-origin: 120px 130px;
-  animation: spin-cw 14s linear infinite;
-}
-
-.mask-ring-inner {
-  transform-origin: 120px 130px;
-  animation: spin-ccw 9s linear infinite;
-}
-
-.mask-plate-left {
-  animation: plate-left-lock 0.85s var(--ease-hud) both;
-}
-
-.mask-plate-right {
-  animation: plate-right-lock 0.85s var(--ease-hud) both;
-}
-
-.mask-faceplate {
-  animation: faceplate-drop 0.9s var(--ease-hud) 0.2s both;
-}
-
-.mask-eye {
-  opacity: 0;
-  filter: drop-shadow(0 0 12px #00D9FF);
-  animation: eyes-ignite 0.7s ease 0.95s forwards;
-}
-
-.mask-visor-scan {
-  position: absolute;
-  left: 14%;
-  right: 14%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--arc-blue), var(--stark-gold), transparent);
-  box-shadow: 0 0 14px var(--arc-blue);
-  opacity: 0;
-  animation: mask-scan 1.2s ease-in-out 0.9s forwards;
-}
-
-@keyframes plate-left-lock {
-  from {
-    opacity: 0;
-    transform: translateX(-28px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes plate-right-lock {
-  from {
-    opacity: 0;
-    transform: translateX(28px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes faceplate-drop {
-  from {
-    opacity: 0;
-    transform: translateY(-22px) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes eyes-ignite {
-  0% { opacity: 0; }
-  35% { opacity: 1; }
-  55% { opacity: 0.4; }
-  100% { opacity: 1; }
-}
-
-@keyframes mask-scan {
-  0% { top: 20%; opacity: 0; }
-  20% { opacity: 0.95; }
-  80% { opacity: 0.95; }
-  100% { top: 82%; opacity: 0; }
-}
-
-.mask-readout {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.mask-kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  color: var(--stark-gold);
-}
-
-.mask-status {
-  font-family: var(--font-display);
-  font-size: 14px;
-  letter-spacing: 0.12em;
-  color: var(--arc-blue);
-  text-shadow: 0 0 12px rgba(0, 217, 255, 0.5);
-}
-
-.mask-skip {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  color: var(--text-soft);
-  background: rgba(10, 16, 30, 0.8);
-  border: 1px solid var(--border-hud);
-  padding: 7px 14px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.mask-skip:hover {
-  color: var(--arc-blue);
-  border-color: var(--arc-blue);
-}
 
 .scroll-progress {
   position: fixed;
@@ -567,10 +378,10 @@ main,
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
   color: var(--text-muted);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .page-breadcrumb a {
@@ -585,40 +396,47 @@ main,
 .hud-section {
   max-width: var(--container);
   margin: 0 auto;
-  padding: 58px 24px 88px;
+  padding: 44px 24px 88px;
 }
 
 .section-head {
-  margin-bottom: 34px;
+  margin-bottom: 32px;
 }
 
 .section-code {
   display: inline-block;
   font-family: var(--font-mono);
   font-size: 11.5px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   color: var(--stark-gold);
   margin-bottom: 8px;
 }
 
 .section-head h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 3.4vw, 2.3rem);
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: var(--text-white);
-  text-shadow: 0 0 22px rgba(0, 217, 255, 0.18);
+  margin-bottom: 8px;
+}
+
+.section-lead {
+  font-size: 15.5px;
+  color: var(--text-soft);
+  max-width: 640px;
 }
 
 .holo-card {
   position: relative;
   background: var(--bg-panel);
-  border: 1px solid var(--border-hud);
+  border: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-hud);
   border-radius: 14px;
   padding: 28px;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(0, 217, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
   overflow: hidden;
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease-hud);
 }
@@ -627,9 +445,10 @@ main,
 .holo-card::after {
   content: '';
   position: absolute;
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
   pointer-events: none;
+  opacity: 0.7;
 }
 
 .holo-card::before {
@@ -649,8 +468,8 @@ main,
 }
 
 .holo-card:hover {
-  border-color: rgba(0, 217, 255, 0.52);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55), 0 0 28px rgba(0, 217, 255, 0.14);
+  border-color: rgba(0, 217, 255, 0.45);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5), 0 0 24px rgba(0, 217, 255, 0.12);
 }
 
 /* Scroll Reveal */
@@ -795,20 +614,19 @@ main,
 
 .hero-name {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-size: clamp(2.35rem, 4.8vw, 3.6rem);
   font-weight: 800;
   line-height: 1.08;
-  letter-spacing: 0.06em;
+  letter-spacing: -0.025em;
   color: var(--text-white);
-  text-shadow: 0 0 32px rgba(0, 217, 255, 0.28);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .hero-role {
-  font-family: var(--font-hud);
-  font-size: clamp(1.25rem, 2.5vw, 1.7rem);
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--arc-blue);
   min-height: 1.5em;
   margin-bottom: 6px;
