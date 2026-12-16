@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="avBg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#05070D"/>
+      <stop offset="100%" stop-color="#0C1B33"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="16" fill="url(#avBg)"/>
+  <circle cx="60" cy="60" r="46" stroke="#00D9FF" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="10 6"/>
+  <circle cx="60" cy="60" r="38" stroke="#D4A843" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="60" y="69" text-anchor="middle" fill="#00D9FF" font-family="monospace" font-size="30" font-weight="700" letter-spacing="2">PK</text>
+</svg>

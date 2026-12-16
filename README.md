@@ -1,113 +1,46 @@
-# 🌐 Praveen Kumar U — Personal Portfolio
+# STARK INDUSTRIES — Praveen Kumar Developer Portfolio
 
-Welcome to my personal portfolio website!
+A futuristic **Iron Man / JARVIS / Stark Industries** inspired developer portfolio built with **HTML5, CSS3, and Vanilla JavaScript**.
 
-This portfolio showcases my background, skills, internship experience, projects, and my journey toward becoming a **MERN Stack Developer**.
+## Features
 
-## 🚀 About Me
+- **JARVIS HUD Interface**: Glassmorphic navigation bar (`HOME`, `ABOUT`, `SKILLS`, `PROJECTS`, `EXPERIENCE`, `CONTACT`), glowing active indicators, mobile drawer, and optional HUD sound effects (`SFX: OFF` by default).
+- **Animated Arc Reactor**: Multi-ring rotating SVG core with armor gold (`#D4A843`), arc reactor cyan (`#00D9FF`), and red HUD scanning sweep (`#B5121B`).
+- **Dynamic Background**: HTML5 Canvas dotted water-wave mesh, floating glowing particles, subtle red/blue energy waves, moving holographic grid, and mouse-following light + parallax.
+- **Developer Intelligence Profile**: Holographic dossier with animated scanline, education, interests, and GitHub profile link.
+- **Technology Arsenal**: Skill modules (`HTML5`, `CSS3`, `JavaScript`, `React.js`, `Node.js`, `Express.js`, `MongoDB`, `Git & GitHub`) with animated circular energy rings.
+- **Stark Innovation Lab**: Showcases **GitHub Profile Finder** (with a live REST API scanner modal) and **Personal Developer Portfolio**.
+- **Mission Timeline**: Features current **Web Development Intern** experience at **Upstar Softtech Private Limited** (Bengaluru, 3 Months) and previous full-stack internship at **White & Box Tech Products & Services**.
+- **Secure Uplink Contact**: Validated contact form using `mailto:` for static delivery, plus one-click email copy.
 
-I'm a final-year **Computer Science and Engineering** student at **SRM Madurai College for Engineering and Technology**.
-
-I am currently building my skills in web development and following a structured path toward becoming a Full Stack Developer.
-
-My goal is to continuously learn, build real-world projects, and grow as a software developer.
-
----
-
-## ✨ Features
-
-* 🌙 Dark and Light Mode
-* 📱 Fully Responsive Design
-* 🎨 Clean and Modern UI
-* 💼 Internship Experience Section
-* 🛠️ Skills Section
-* 🚀 Projects Showcase
-* 🔗 GitHub and LinkedIn Integration
-* 📧 Contact Information
-* ✨ Smooth Animations
-
----
-
-## 🛠️ Technologies Used
-
-* HTML5
-* CSS3
-* JavaScript
-* Git
-* GitHub
-
----
-
-## 📂 Project Structure
+## Project Structure
 
 ```text
-portfolio/
-│── index.html
-│── style.css
-│── profile.jpg
-│── project-portfolio.jpg
-│── resume.pdf
+Portfolio-html+css/
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   └── script.js
+├── assets/
+│   ├── images/
+│   │   ├── github-finder-preview.svg
+│   │   └── project-portfolio.png
+│   └── icons/
+│       ├── css3.svg
+│       ├── express.svg
+│       ├── git.svg
+│       ├── html5.svg
+│       ├── javascript.svg
+│       ├── mongodb.svg
+│       ├── nodejs.svg
+│       └── react.svg
+├── resume.pdf
 └── README.md
 ```
 
----
+## Connect
 
-## 🎯 Current Learning Journey
-
-I am currently following my MERN Stack development roadmap:
-
-* ✅ HTML
-* 🔄 CSS
-* ⏳ JavaScript
-* ⏳ React.js
-* ⏳ Node.js
-* ⏳ Express.js
-* ⏳ MongoDB
-
-This portfolio will continue to evolve as I learn new technologies and build more projects.
-
----
-
-## 💼 Experience
-
-### Full Stack Web Development Intern
-
-**White & Box Tech Products & Services, Bengaluru**
-
-**Duration:** June 2026 – July 2026
-
-During my internship, I worked on a full-stack event management platform and gained exposure to technologies including React, TypeScript, Node.js, Express.js, and MongoDB.
-
----
-
-## 🚀 Live Demo
-
-🔗 **Portfolio:** https://praveen-portfolio-2026.netlify.app/
-
----
-
-## 💻 Connect With Me
-
-🔗 **GitHub:** github.com/praveenkumaru833-beep
-
-🔗 **LinkedIn:** linkedin.com/in/praveen-kumar-u-89a236349
-
-📧 **Email:** [praveenkumaru833@gmail.com](mailto:praveenkumaru833@gmail.com)
-
----
-
-## 📌 Future Improvements
-
-* Add more JavaScript projects
-* Add React.js projects
-* Improve animations
-* Add more interactive features
-* Update skills as I progress through the MERN Stack
-* Add additional full-stack projects
-
----
-
-⭐ **This is just the beginning of my development journey. I'm continuously learning, building, and improving every day.**
-
-### 💻 Learn. Build. Improve. Repeat.
-
+- **GitHub**: [github.com/praveenkumaru833-beep](https://github.com/praveenkumaru833-beep)
+- **LinkedIn**: [linkedin.com/in/praveen-kumar-u-89a236349](https://www.linkedin.com/in/praveen-kumar-u-89a236349/)
+- **Email**: [praveenkumaru833@gmail.com](mailto:praveenkumaru833@gmail.com)
