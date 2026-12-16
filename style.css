@@ -87,6 +87,8 @@ body {
 
 main {
   flex: 1;
+  position: relative;
+  z-index: 1;
 }
 
 h1, h2, h3, h4 {
@@ -188,7 +190,7 @@ textarea:focus-visible {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 18px;
 }
 
 .nav-link {
@@ -376,6 +378,7 @@ textarea:focus-visible {
 .hero,
 .page-hero {
   position: relative;
+  z-index: 1;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
 }
@@ -389,10 +392,10 @@ textarea:focus-visible {
 }
 
 .wave-canvas {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   display: block;
   pointer-events: none;
   z-index: 0;
@@ -1449,6 +1452,8 @@ textarea:focus-visible {
    ========================================================================== */
 
 .footer {
+  position: relative;
+  z-index: 1;
   border-top: 1px solid var(--border);
   padding: 36px 28px 44px;
   text-align: center;
@@ -1596,6 +1601,79 @@ textarea:focus-visible {
   border-top: 1px solid var(--border);
 }
 
+.modal-finder {
+  margin-top: 16px;
+  padding: 14px;
+  background-color: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.modal-finder[hidden] {
+  display: none;
+}
+
+.modal-finder-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.modal-finder-row {
+  display: flex;
+  gap: 8px;
+}
+
+.modal-finder-row input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink);
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+}
+
+.modal-finder-result {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.modal-finder-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.modal-finder-card img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.modal-finder-meta strong {
+  display: block;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.modal-finder-meta span {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+
 .back-to-top {
   position: fixed;
   right: 24px;
@@ -1656,6 +1734,16 @@ textarea:focus-visible {
    Responsive Breakpoints
    ========================================================================== */
 
+@media (max-width: 860px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+}
+
 @media (max-width: 760px) {
   .overview-grid,
   .roadmap-grid,
@@ -1663,14 +1751,6 @@ textarea:focus-visible {
   .contact-card,
   .project-grid {
     grid-template-columns: 1fr;
-  }
-
-  .nav-links {
-    display: none;
-  }
-
-  .nav-toggle {
-    display: inline-flex;
   }
 }
 

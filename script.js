@@ -16,15 +16,14 @@
 
   if (waveCanvas && waveCanvas.getContext) {
     const ctx = waveCanvas.getContext('2d');
-    const hostEl = waveCanvas.parentElement;
     let width = 0;
     let height = 0;
     let dpr = 1;
     let time = 0;
-    let rafId = null;
     let primaryRgb = '15, 118, 110';
     let secondaryRgb = '56, 189, 248';
     const pointer = { x: -9999, y: -9999, active: false };
+    const ripples = [];
 
     function syncWaveColors() {
       const styles = getComputedStyle(document.documentElement);
@@ -35,10 +34,8 @@
     }
 
     function resizeCanvas() {
-      if (!hostEl) return;
-      const rect = hostEl.getBoundingClientRect();
-      width = Math.max(300, Math.floor(rect.width));
-      height = Math.max(180, Math.floor(rect.height));
+      width = Math.max(320, window.innerWidth);
+      height = Math.max(320, window.innerHeight);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       waveCanvas.width = width * dpr;
       waveCanvas.height = height * dpr;
@@ -50,49 +47,68 @@
     function drawWaveFrame() {
       ctx.clearRect(0, 0, width, height);
 
-      const cols = Math.max(26, Math.floor(width / 24));
-      const rows = Math.max(10, Math.floor(height / 20));
+      const cols = Math.max(28, Math.floor(width / 26));
+      const rows = Math.max(16, Math.floor(height / 24));
       const spacingX = width / (cols - 1);
-      const baseTop = height * 0.34;
-      const depthSpan = height * 0.64;
+      const baseTop = height * 0.16;
+      const depthSpan = height * 0.82;
+
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        ripples[i].radius += 5.5;
+        ripples[i].strength *= 0.965;
+        if (ripples[i].strength < 0.03) {
+          ripples.splice(i, 1);
+        }
+      }
 
       for (let r = 0; r < rows; r++) {
-        const depth = r / (rows - 1); // 0 = back horizon, 1 = foreground
-        const perspectiveScale = 0.55 + depth * 0.75;
-        const rowY = baseTop + Math.pow(depth, 1.15) * depthSpan;
-        const rowAmp = (7 + depth * 15);
+        const depth = r / (rows - 1);
+        const perspectiveScale = 0.55 + depth * 0.8;
+        const rowY = baseTop + Math.pow(depth, 1.08) * depthSpan;
+        const rowAmp = 6 + depth * 16;
 
         for (let c = 0; c < cols; c++) {
           const x = c * spacingX;
 
           // Overlapping traveling water waves
-          const waveA = Math.sin(c * 0.24 - time * 1.45 + r * 0.32);
-          const waveB = Math.cos(c * 0.14 + time * 1.05 - r * 0.48);
-          const waveC = Math.sin((c + r) * 0.18 - time * 0.85);
+          const waveA = Math.sin(c * 0.22 - time * 1.4 + r * 0.3);
+          const waveB = Math.cos(c * 0.13 + time * 1.0 - r * 0.44);
+          const waveC = Math.sin((c + r) * 0.16 - time * 0.85);
           let waveOffset = (waveA * 0.5 + waveB * 0.32 + waveC * 0.18) * rowAmp;
 
-          // Subtle interactive ripple around cursor
+          // Interactive cursor wake + click water ripples
           let rippleBoost = 0;
           if (pointer.active) {
-            const dx = x - pointer.x;
-            const dy = rowY - pointer.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 160) {
-              const falloff = 1 - dist / 160;
-              rippleBoost = falloff;
-              waveOffset += Math.sin(dist * 0.08 - time * 4.5) * 10 * falloff;
+            const dist = Math.hypot(x - pointer.x, rowY - pointer.y);
+            if (dist < 170) {
+              const falloff = 1 - dist / 170;
+              rippleBoost += falloff;
+              waveOffset += Math.sin(dist * 0.08 - time * 4.5) * 11 * falloff;
+            }
+          }
+
+          for (let k = 0; k < ripples.length; k++) {
+            const rp = ripples[k];
+            const dist = Math.hypot(x - rp.x, rowY - rp.y);
+            const ringDist = Math.abs(dist - rp.radius);
+            if (ringDist < 55) {
+              const ringFactor = (1 - ringDist / 55) * rp.strength;
+              rippleBoost += ringFactor;
+              waveOffset += Math.sin((dist - rp.radius) * 0.16) * 14 * ringFactor;
             }
           }
 
           const y = rowY + waveOffset;
-          const crest = (waveA + waveB + 2) / 4; // 0..1 crest height
-          const radius = (1.1 + depth * 1.35 + crest * 0.9 + rippleBoost * 1.2) * (perspectiveScale * 0.82);
+          const crest = (waveA + waveB + 2) / 4;
+          const radius = (1.05 + depth * 1.3 + crest * 0.9 + Math.min(1.5, rippleBoost) * 1.2) * (perspectiveScale * 0.8);
 
-          // Edge & top-left fade so hero text stays crisp
           const edgeFadeX = Math.sin((c / (cols - 1)) * Math.PI);
-          const alpha = Math.min(0.62, (0.1 + depth * 0.26 + crest * 0.2 + rippleBoost * 0.22) * (0.45 + edgeFadeX * 0.55));
+          const alpha = Math.min(
+            0.52,
+            (0.06 + depth * 0.22 + crest * 0.16 + Math.min(1, rippleBoost) * 0.22) * (0.4 + edgeFadeX * 0.6)
+          );
 
-          const useSecondary = (c + r) % 5 === 0 || rippleBoost > 0.35;
+          const useSecondary = (c + r) % 5 === 0 || rippleBoost > 0.3;
           const rgb = useSecondary ? secondaryRgb : primaryRgb;
 
           ctx.beginPath();
@@ -106,21 +122,22 @@
     function animateWave() {
       time += 0.018;
       drawWaveFrame();
-      rafId = window.requestAnimationFrame(animateWave);
+      window.requestAnimationFrame(animateWave);
     }
 
-    if (hostEl) {
-      hostEl.addEventListener('pointermove', (e) => {
-        const rect = hostEl.getBoundingClientRect();
-        pointer.x = e.clientX - rect.left;
-        pointer.y = e.clientY - rect.top;
-        pointer.active = true;
-      });
+    window.addEventListener('pointermove', (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.active = true;
+    }, { passive: true });
 
-      hostEl.addEventListener('pointerleave', () => {
-        pointer.active = false;
-      });
-    }
+    window.addEventListener('pointerdown', (e) => {
+      ripples.push({ x: e.clientX, y: e.clientY, radius: 4, strength: 1 });
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', () => {
+      pointer.active = false;
+    });
 
     window.addEventListener('resize', () => {
       resizeCanvas();
@@ -136,7 +153,6 @@
       animateWave();
     }
 
-    // Re-sync wave colors whenever data-theme changes
     const themeObserver = new MutationObserver(() => {
       syncWaveColors();
       if (prefersReducedMotion) drawWaveFrame();
@@ -381,7 +397,7 @@
         'A multi-page responsive developer portfolio engineered from scratch with semantic HTML, a custom light/dark CSS variable system, and modular vanilla JavaScript.',
       highlights: [
         'Interactive HTML5 Canvas dotted water wave animation with cursor ripple feedback.',
-        'Dedicated individual pages for Home, About, Skills, Experience, Projects, and Contact.',
+        'Dedicated individual pages for Home, About, Skills, Experience, Projects, Education, and Contact.',
         'Light/dark theme switcher with localStorage persistence and reduced-motion support.',
         'Interactive skill filters, project case-study modal, email clipboard copy, and contact composer.',
       ],
@@ -398,9 +414,67 @@
   const modalHighlights = document.getElementById('modal-highlights');
   const modalTags = document.getElementById('modal-tags');
   const modalLiveLink = document.getElementById('modal-live-link');
+  const modalFinder = document.getElementById('modal-finder');
+  const finderUsername = document.getElementById('finder-username');
+  const finderSearchBtn = document.getElementById('finder-search-btn');
+  const finderResult = document.getElementById('finder-result');
   const modalCloseX = document.getElementById('modal-close');
   const modalCloseBtn = document.getElementById('modal-close-btn');
   let lastFocusedTrigger = null;
+
+  async function lookupGitHubUser(username) {
+    if (!finderResult) return;
+    const clean = username.trim();
+    if (!clean) {
+      finderResult.textContent = 'Please enter a GitHub username.';
+      return;
+    }
+
+    finderResult.textContent = 'Searching GitHub API...';
+    try {
+      const res = await fetch(`https://api.github.com/users/${encodeURIComponent(clean)}`);
+      if (!res.ok) {
+        finderResult.textContent = res.status === 404 ? `User "${clean}" not found.` : `GitHub API returned ${res.status}.`;
+        return;
+      }
+      const user = await res.json();
+      finderResult.innerHTML = '';
+
+      const card = document.createElement('div');
+      card.className = 'modal-finder-card';
+
+      const img = document.createElement('img');
+      img.src = user.avatar_url;
+      img.alt = `${user.login} avatar`;
+
+      const meta = document.createElement('div');
+      meta.className = 'modal-finder-meta';
+
+      const nameEl = document.createElement('strong');
+      nameEl.textContent = user.name || user.login;
+
+      const statsEl = document.createElement('span');
+      statsEl.textContent = `@${user.login} · ${user.public_repos} repos · ${user.followers} followers`;
+
+      meta.appendChild(nameEl);
+      meta.appendChild(statsEl);
+      card.appendChild(img);
+      card.appendChild(meta);
+      finderResult.appendChild(card);
+    } catch (err) {
+      finderResult.textContent = 'Unable to reach GitHub API right now.';
+    }
+  }
+
+  if (finderSearchBtn && finderUsername) {
+    finderSearchBtn.addEventListener('click', () => lookupGitHubUser(finderUsername.value));
+    finderUsername.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        lookupGitHubUser(finderUsername.value);
+      }
+    });
+  }
 
   function openProjectModal(projectId, triggerEl) {
     const data = projectData[projectId];
@@ -425,6 +499,11 @@
       span.textContent = tagName;
       modalTags.appendChild(span);
     });
+
+    if (modalFinder) {
+      modalFinder.hidden = projectId !== 'github-finder';
+      if (finderResult) finderResult.textContent = '';
+    }
 
     if (modalLiveLink) {
       modalLiveLink.href = data.liveUrl;
