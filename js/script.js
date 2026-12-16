@@ -1,7 +1,7 @@
 /**
- * STARK INDUSTRIES // J.A.R.V.I.S. DEVELOPER HUD SCRIPT
- * Pure Vanilla JavaScript — Dotted Water Wave, Particle Field, Parallax,
- * Typing Engine, Scroll Spy, Form Validation, Live GitHub Scanner & Optional SFX.
+ * J.A.R.V.I.S. DEVELOPER HUD SCRIPT
+ * Pure Vanilla JavaScript — Iron Man Mask Opening, Dotted Water Wave, Particle Field,
+ * Parallax, Typing Engine, Form Validation, Live GitHub Scanner & Optional SFX.
  */
 
 (function () {
@@ -62,30 +62,55 @@
   });
 
   /* --------------------------------------------------------------------------
-     2. Brief JARVIS Boot Sequence
+     2. Iron Man Mask Opening Animation & Internal Page Flag
      -------------------------------------------------------------------------- */
-  const bootOverlay = document.getElementById('boot-overlay');
-  const bootStatus = document.getElementById('boot-status');
-  const bootSkipBtn = document.getElementById('boot-skip');
+  const maskIntro = document.getElementById('mask-intro');
+  const maskStatus = document.getElementById('mask-status');
+  const maskSkipBtn = document.getElementById('mask-skip');
 
-  function dismissBoot() {
-    if (bootOverlay) {
-      bootOverlay.classList.add('is-done');
+  // Mark internal page navigations so returning to Home skips the opening mask
+  document.querySelectorAll('a[href$=".html"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      try {
+        sessionStorage.setItem('hudInternalNav', '1');
+      } catch (err) {}
+    });
+  });
+
+  function dismissMaskIntro() {
+    if (maskIntro) {
+      maskIntro.classList.add('is-done');
     }
   }
 
-  if (bootOverlay) {
-    if (prefersReducedMotion) {
-      dismissBoot();
+  if (maskIntro) {
+    let fromInternalNav = false;
+    try {
+      fromInternalNav = sessionStorage.getItem('hudInternalNav') === '1';
+      sessionStorage.removeItem('hudInternalNav');
+    } catch (err) {}
+
+    if (prefersReducedMotion || fromInternalNav) {
+      dismissMaskIntro();
     } else {
       window.setTimeout(() => {
-        if (bootStatus) bootStatus.textContent = 'J.A.R.V.I.S. SYSTEM ONLINE // WELCOME, PRAVEEN';
-      }, 550);
-      window.setTimeout(dismissBoot, 1450);
+        if (maskStatus) maskStatus.textContent = 'VISOR LOCKED // INITIALIZING HOME HUD';
+      }, 1100);
+      window.setTimeout(() => {
+        if (maskStatus) maskStatus.textContent = 'SYSTEM ONLINE // WELCOME, PRAVEEN KUMAR';
+      }, 1900);
+      window.setTimeout(dismissMaskIntro, 2650);
     }
-    if (bootSkipBtn) {
-      bootSkipBtn.addEventListener('click', dismissBoot);
+
+    if (maskSkipBtn) {
+      maskSkipBtn.addEventListener('click', dismissMaskIntro);
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !maskIntro.classList.contains('is-done')) {
+        dismissMaskIntro();
+      }
+    });
   }
 
   /* --------------------------------------------------------------------------
@@ -626,7 +651,7 @@
         return;
       }
 
-      const mailSubject = encodeURIComponent(`[STARK PORTFOLIO] ${subjectVal} — ${nameVal}`);
+      const mailSubject = encodeURIComponent(`[PORTFOLIO] ${subjectVal} — ${nameVal}`);
       const mailBody = encodeURIComponent(
         `Sender: ${nameVal} (${emailVal})\n\n${messageVal}`
       );

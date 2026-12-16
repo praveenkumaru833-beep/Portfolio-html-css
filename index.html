@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STARK INDUSTRIES — Praveen Kumar | Developer HUD Portfolio</title>
-  <meta name="description" content="Praveen Kumar — Full Stack Web Developer, Technology Enthusiast & AI Explorer. JARVIS-inspired Stark Industries developer portfolio." />
-  <meta property="og:title" content="STARK INDUSTRIES — Praveen Kumar Portfolio" />
+  <title>Praveen Kumar — Full Stack Developer | HUD Portfolio</title>
+  <meta name="description" content="Praveen Kumar — Full Stack Web Developer, Technology Enthusiast & AI Explorer. Futuristic HUD developer portfolio." />
+  <meta property="og:title" content="Praveen Kumar — Developer Portfolio" />
   <meta property="og:description" content="Futuristic Iron Man & JARVIS inspired developer portfolio showcasing skills, projects, and experience." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/images/project-portfolio.png" />
@@ -17,47 +17,72 @@
 </head>
 <body id="top">
 
+  <!-- Opening Iron Man Mask HUD Animation -->
+  <div class="mask-intro" id="mask-intro" aria-live="polite">
+    <div class="mask-stage">
+      <div class="mask-reticle">
+        <svg class="mask-svg" viewBox="0 0 240 260" aria-hidden="true">
+          <!-- Outer Targeting Reticle -->
+          <circle cx="120" cy="130" r="114" fill="none" stroke="#00D9FF" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="18 10 6 10" class="mask-ring-outer"/>
+          <circle cx="120" cy="130" r="98" fill="none" stroke="#D4A843" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="32 16" class="mask-ring-inner"/>
+
+          <!-- Left & Right Crimson Helmet Armor Plates -->
+          <path class="mask-plate-left" d="M120 26 C84 26 56 54 50 96 L44 150 C44 176 58 206 86 226 L96 206 L74 166 L76 112 L94 70 Z" fill="#B5121B" stroke="#D4A843" stroke-width="1.8"/>
+          <path class="mask-plate-right" d="M120 26 C156 26 184 54 190 96 L196 150 C196 176 182 206 154 226 L144 206 L166 166 L164 112 L146 70 Z" fill="#B5121B" stroke="#D4A843" stroke-width="1.8"/>
+
+          <!-- Gold Faceplate -->
+          <g class="mask-faceplate">
+            <path d="M94 56 L112 72 L128 72 L146 56 L162 104 L162 158 L140 208 L134 224 L106 224 L100 208 L78 158 L78 104 Z" fill="#D4A843" stroke="#05070D" stroke-width="2"/>
+            <!-- Brow & Cheek Contours -->
+            <path d="M84 108 L112 118 L128 118 L156 108" fill="none" stroke="#05070D" stroke-width="2"/>
+            <path d="M92 174 L108 188 L132 188 L148 174" fill="none" stroke="#05070D" stroke-width="2"/>
+            <rect x="104" y="196" width="32" height="12" rx="3" fill="#05070D" stroke="#B5121B" stroke-width="1.5"/>
+
+            <!-- Glowing Cyan Eyes -->
+            <polygon class="mask-eye" points="85,120 112,126 108,136 86,131" fill="#00D9FF"/>
+            <polygon class="mask-eye" points="155,120 128,126 132,136 154,131" fill="#00D9FF"/>
+          </g>
+        </svg>
+        <div class="mask-visor-scan" aria-hidden="true"></div>
+      </div>
+
+      <div class="mask-readout">
+        <span class="mask-kicker">J.A.R.V.I.S. // BIOMETRIC VISOR LOCK</span>
+        <p class="mask-status" id="mask-status">ASSEMBLING ARMOR INTERFACE...</p>
+      </div>
+
+      <button type="button" class="mask-skip" id="mask-skip">SKIP INTRO</button>
+    </div>
+  </div>
+
   <!-- Dynamic Futuristic Background Layers -->
   <canvas id="stark-bg-canvas" class="stark-bg-canvas" aria-hidden="true"></canvas>
   <div class="holo-grid" id="holo-grid" aria-hidden="true"></div>
   <div class="energy-veil" aria-hidden="true"></div>
   <div class="cursor-light" id="cursor-light" aria-hidden="true"></div>
 
-  <!-- JARVIS Brief Boot Sequence Banner -->
-  <div class="boot-overlay" id="boot-overlay" aria-live="polite">
-    <div class="boot-panel">
-      <div class="boot-ring" aria-hidden="true"></div>
-      <div class="boot-text-wrap">
-        <p class="boot-kicker">STARK INDUSTRIES // J.A.R.V.I.S. INTERFACE</p>
-        <p class="boot-status" id="boot-status">INITIALIZING ARC REACTOR &amp; DEVELOPER HUD...</p>
-      </div>
-      <button type="button" class="boot-skip" id="boot-skip" aria-label="Skip boot animation">SKIP</button>
-    </div>
-  </div>
-
-  <!-- Scroll Telemetry Bar -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- 3. JARVIS Navigation System -->
+  <!-- JARVIS Navigation System -->
   <header class="navbar" id="navbar">
-    <nav class="nav-inner" aria-label="JARVIS Primary Navigation">
-      <a href="#home" class="nav-brand">
+    <nav class="nav-inner" aria-label="Primary HUD Navigation">
+      <a href="index.html" class="nav-brand">
         <span class="brand-core" aria-hidden="true">
           <span class="brand-core-inner"></span>
         </span>
         <span class="brand-text">
-          <span class="brand-title">STARK INDUSTRIES</span>
-          <span class="brand-sub">MARK VII // HUD</span>
+          <span class="brand-title">PRAVEEN KUMAR</span>
+          <span class="brand-sub">DEV // HUD OS</span>
         </span>
       </a>
 
       <div class="nav-links" id="nav-links">
-        <a href="#home" class="nav-link active">HOME</a>
-        <a href="#about" class="nav-link">ABOUT</a>
-        <a href="#skills" class="nav-link">SKILLS</a>
-        <a href="#projects" class="nav-link">PROJECTS</a>
-        <a href="#experience" class="nav-link">EXPERIENCE</a>
-        <a href="#contact" class="nav-link">CONTACT</a>
+        <a href="index.html" class="nav-link active" aria-current="page">HOME</a>
+        <a href="about.html" class="nav-link">ABOUT</a>
+        <a href="skills.html" class="nav-link">SKILLS</a>
+        <a href="projects.html" class="nav-link">PROJECTS</a>
+        <a href="experience.html" class="nav-link">EXPERIENCE</a>
+        <a href="contact.html" class="nav-link">CONTACT</a>
       </div>
 
       <div class="nav-controls">
@@ -75,19 +100,18 @@
     </nav>
 
     <div class="mobile-menu" id="mobile-menu" hidden>
-      <a href="#home" class="mobile-link active">HOME</a>
-      <a href="#about" class="mobile-link">ABOUT</a>
-      <a href="#skills" class="mobile-link">SKILLS</a>
-      <a href="#projects" class="mobile-link">PROJECTS</a>
-      <a href="#experience" class="mobile-link">EXPERIENCE</a>
-      <a href="#contact" class="mobile-link">CONTACT</a>
+      <a href="index.html" class="mobile-link active" aria-current="page">HOME</a>
+      <a href="about.html" class="mobile-link">ABOUT</a>
+      <a href="skills.html" class="mobile-link">SKILLS</a>
+      <a href="projects.html" class="mobile-link">PROJECTS</a>
+      <a href="experience.html" class="mobile-link">EXPERIENCE</a>
+      <a href="contact.html" class="mobile-link">CONTACT</a>
     </div>
   </header>
 
   <main>
-
-    <!-- 4. Home - Iron Man Interface -->
-    <section id="home" class="hero section-anchor">
+    <!-- Home - Iron Man Interface -->
+    <section id="home" class="hero">
       <div class="hero-grid">
         <div class="hero-left">
           <div class="hud-badge">
@@ -105,22 +129,36 @@
           <p class="hero-tagline">Technology Enthusiast &nbsp;|&nbsp; AI Explorer</p>
 
           <p class="hero-summary">
-            Architecting modern, responsive web experiences inside a Stark-inspired engineering workflow — blending clean frontend interfaces, JavaScript interactivity, and full-stack curiosity.
+            Architecting modern, responsive web experiences inside a futuristic JARVIS-inspired interface — blending clean frontend design, JavaScript interactivity, and full-stack engineering.
           </p>
 
           <div class="hero-actions">
-            <a href="#projects" class="hud-btn hud-btn-primary">
+            <a href="projects.html" class="hud-btn hud-btn-primary">
               <span>[ EXPLORE PROJECTS ]</span>
             </a>
             <a href="resume.pdf" download="Praveen_Kumar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn-gold">
               <span>[ DOWNLOAD RESUME ]</span>
             </a>
           </div>
+
+          <!-- GitHub & LinkedIn IDs near Resume -->
+          <div class="hero-profiles" aria-label="Developer Profile IDs">
+            <a href="https://github.com/praveenkumaru833-beep" target="_blank" rel="noopener noreferrer" class="hero-id-chip">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span class="hero-id-prefix">GITHUB:</span>
+              <span>praveenkumaru833-beep</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/praveen-kumar-u-89a236349/" target="_blank" rel="noopener noreferrer" class="hero-id-chip">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+              <span class="hero-id-prefix">LINKEDIN:</span>
+              <span>praveen-kumar-u-89a236349</span>
+            </a>
+          </div>
         </div>
 
         <div class="hero-right">
-          <div class="reactor-stage" aria-label="Animated Stark Industries Arc Reactor">
-            <!-- Rotating SVG Technical Markings & Red HUD Scanner -->
+          <div class="reactor-stage" aria-label="Animated Arc Reactor">
             <svg class="reactor-svg" viewBox="0 0 360 360" aria-hidden="true">
               <defs>
                 <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
@@ -131,20 +169,14 @@
                 </radialGradient>
               </defs>
 
-              <!-- Outer Gold Armor Ring -->
               <circle cx="180" cy="180" r="168" fill="none" stroke="#D4A843" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="18 10 4 10" class="ring-cw-slow"/>
               <circle cx="180" cy="180" r="158" fill="none" stroke="#D4A843" stroke-opacity="0.7" stroke-width="1.5" stroke-dasharray="48 16" class="ring-ccw-slow"/>
-
-              <!-- Red HUD Scanning Arcs -->
               <circle cx="180" cy="180" r="144" fill="none" stroke="#B5121B" stroke-opacity="0.85" stroke-width="3" stroke-dasharray="60 190 35 190" stroke-linecap="round" class="ring-cw-med"/>
               <circle cx="180" cy="180" r="134" fill="none" stroke="#00D9FF" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="3 9" class="ring-ccw-med"/>
-
-              <!-- Segmented Arc Reactor Coils -->
               <circle cx="180" cy="180" r="114" fill="none" stroke="#00D9FF" stroke-opacity="0.8" stroke-width="7" stroke-dasharray="22 14" class="ring-cw-slow"/>
               <circle cx="180" cy="180" r="96" fill="none" stroke="#D4A843" stroke-opacity="0.75" stroke-width="2" stroke-dasharray="10 14" class="ring-ccw-fast"/>
               <circle cx="180" cy="180" r="78" fill="none" stroke="#00D9FF" stroke-opacity="0.9" stroke-width="3" stroke-dasharray="38 14 10 14" class="ring-cw-fast"/>
 
-              <!-- Technical Crosshairs -->
               <g stroke="#00D9FF" stroke-opacity="0.4" stroke-width="1">
                 <line x1="180" y1="8" x2="180" y2="34"/>
                 <line x1="180" y1="326" x2="180" y2="352"/>
@@ -152,7 +184,6 @@
                 <line x1="326" y1="180" x2="352" y2="180"/>
               </g>
 
-              <!-- Glowing Cyan Core -->
               <circle cx="180" cy="180" r="64" fill="url(#coreGlow)" class="reactor-pulse"/>
               <circle cx="180" cy="180" r="36" fill="#05070D" stroke="#00D9FF" stroke-width="3"/>
               <circle cx="180" cy="180" r="22" fill="#00D9FF" fill-opacity="0.9" class="reactor-pulse"/>
@@ -178,372 +209,12 @@
         </div>
       </div>
     </section>
-
-    <!-- 5. About - Developer Intelligence Profile -->
-    <section id="about" class="hud-section section-anchor reveal">
-      <div class="section-head">
-        <span class="section-code">MODULE 01 // INTELLIGENCE DOSSIER</span>
-        <h2>DEVELOPER PROFILE</h2>
-      </div>
-
-      <div class="holo-card identity-card">
-        <div class="holo-scanline" aria-hidden="true"></div>
-
-        <div class="identity-header">
-          <div class="identity-avatar">
-            <img src="assets/images/stark-avatar.svg" alt="Praveen Kumar Stark HUD Emblem" />
-          </div>
-          <div class="identity-title">
-            <span class="id-clearance">CLEARANCE: STARK LABS // CSE</span>
-            <h3>Praveen Kumar</h3>
-            <p class="id-subtitle">Full Stack Web Developer &middot; Technology Enthusiast | AI Explorer</p>
-          </div>
-        </div>
-
-        <p class="identity-intro">
-          "I am Praveen Kumar, a Computer Science Engineering student passionate about web development, modern technologies and building innovative digital solutions."
-        </p>
-
-        <div class="hud-panel-grid">
-          <div class="hud-subpanel">
-            <span class="panel-label">EDUCATION</span>
-            <p class="panel-value">B.E. Computer Science and Engineering (Final Year)</p>
-            <p class="panel-sub">SRM Madurai College for Engineering and Technology</p>
-          </div>
-
-          <div class="hud-subpanel">
-            <span class="panel-label">DEVELOPER PROFILE</span>
-            <p class="panel-value">Full Stack Web Developer</p>
-            <p class="panel-sub">Building clean interfaces, JavaScript apps &amp; MERN foundations</p>
-          </div>
-
-          <div class="hud-subpanel">
-            <span class="panel-label">PROFESSIONAL INTERESTS</span>
-            <p class="panel-value">Web Engineering &amp; AI Systems</p>
-            <p class="panel-sub">Frontend architecture, interactive UI/UX, APIs &amp; emerging tech</p>
-          </div>
-
-          <div class="hud-subpanel">
-            <span class="panel-label">GITHUB ACCOUNT</span>
-            <p class="panel-value">
-              <a href="https://github.com/praveenkumaru833-beep" target="_blank" rel="noopener noreferrer" class="hud-inline-link">
-                github.com/praveenkumaru833-beep &#8599;
-              </a>
-            </p>
-            <p class="panel-sub">Repositories, code experiments &amp; web builds</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Skills - Technology Arsenal -->
-    <section id="skills" class="hud-section section-anchor reveal">
-      <div class="section-head">
-        <span class="section-code">MODULE 02 // TECH STACK MATRIX</span>
-        <h2>TECHNOLOGY ARSENAL</h2>
-      </div>
-
-      <div class="arsenal-grid">
-        <article class="skill-module" data-skill="HTML5">
-          <div class="skill-ring-wrap" aria-hidden="true">
-            <svg class="skill-ring" viewBox="0 0 84 84">
-              <circle class="ring-track" cx="42" cy="42" r="35"/>
-              <circle class="ring-arc" cx="42" cy="42" r="35"/>
-            </svg>
-            <img src="assets/icons/html5.svg" alt="" class="skill-icon" />
-          </div>
-          <h3>HTML5</h3>
-          <span class="skill-tag">CORE MODULE</span>
-        </article>
-
-        <article class="skill-module" data-skill="CSS3">
-          <div class="skill-ring-wrap" aria-hidden="true">
-            <svg class="skill-ring" viewBox="0 0 84 84">
-              <circle class="ring-track" cx="42" cy="42" r="35"/>
-              <circle class="ring-arc" cx="42" cy="42" r="35"/>
-            </svg>
-            <img src="assets/icons/css3.svg" alt="" class="skill-icon" />
-          </div>
-          <h3>CSS3</h3>
-          <span class="skill-tag">CORE MODULE</span>
-        </article>
-
-        <article class="skill-module" data-skill="JavaScript">
-          <div class="skill-ring-wrap" aria-hidden="true">
-            <svg class="skill-ring" viewBox="0 0 84 84">
-              <circle class="ring-track" cx="42" cy="42" r="35"/>
-              <circle class="ring-arc ring-arc-gold" cx="42" cy="42" r="35"/>
-            </svg>
-            <img src="assets/icons/javascript.svg" alt="" class="skill-icon" />
-          </div>
-          <h3>JavaScript</h3>
-          <span class="skill-tag tag-gold">ACTIVE ENGINE</span>
-        </article>
-
-        <article class="skill-module" data-skill="React.js">
-          <div class="skill-ring-wrap" aria-hidden="true">
-            <svg class="skill-ring" viewBox="0 0 84 84">
-              <circle class="ring-track" cx="42" cy="42" r="35"/>
-              <circle class="ring-arc" cx="42" cy="42" r="35"/>
-            </svg>
-            <img src="assets/icons/react.svg" alt="" class="skill-icon" />
-          </div>
-          <h3>React.js</h3>
-          <span class="skill-tag">MERN STACK</span>
-        </article>
-
-        <article class="skill-module" data-skill="Node.js">
-          <div class="skill-ring-wrap" aria-hidden="true">
-            <svg class="skill-ring" viewBox="0 0 84 84">
-              <circle class="ring-track" cx="42" cy="42" r="35"/>
-              <circle class="ring-arc" cx="42" cy="42" r="35"/>
-            </svg>
-            <img src="assets/icons/nodejs.svg" alt="" class="skill-icon" />
-          </div>
-          <h3>Node.js</h3>
-          <span class="skill-tag">MERN STACK</span>
-        </article>
-
-        <article class="skill-module" data-skill="Express.js">
-          <div class="skill-ring-wrap" aria-hidden="true">
-            <svg class="skill-ring" viewBox="0 0 84 84">
-              <circle class="ring-track" cx="42" cy="42" r="35"/>
-              <circle class="ring-arc ring-arc-gold" cx="42" cy="42" r="35"/>
-            </svg>
-            <img src="assets/icons/express.svg" alt="" class="skill-icon" />
-          </div>
-          <h3>Express.js</h3>
-          <span class="skill-tag tag-gold">BACKEND API</span>
-        </article>
-
-        <article class="skill-module" data-skill="MongoDB">
-          <div class="skill-ring-wrap" aria-hidden="true">
-            <svg class="skill-ring" viewBox="0 0 84 84">
-              <circle class="ring-track" cx="42" cy="42" r="35"/>
-              <circle class="ring-arc" cx="42" cy="42" r="35"/>
-            </svg>
-            <img src="assets/icons/mongodb.svg" alt="" class="skill-icon" />
-          </div>
-          <h3>MongoDB</h3>
-          <span class="skill-tag">DATABASE</span>
-        </article>
-
-        <article class="skill-module" data-skill="Git & GitHub">
-          <div class="skill-ring-wrap" aria-hidden="true">
-            <svg class="skill-ring" viewBox="0 0 84 84">
-              <circle class="ring-track" cx="42" cy="42" r="35"/>
-              <circle class="ring-arc ring-arc-red" cx="42" cy="42" r="35"/>
-            </svg>
-            <img src="assets/icons/git.svg" alt="" class="skill-icon" />
-          </div>
-          <h3>Git &amp; GitHub</h3>
-          <span class="skill-tag tag-red">VERSION CONTROL</span>
-        </article>
-      </div>
-    </section>
-
-    <!-- 7. Projects - Stark Innovation Lab -->
-    <section id="projects" class="hud-section section-anchor reveal">
-      <div class="section-head">
-        <span class="section-code">MODULE 03 // STARK INNOVATION LAB</span>
-        <h2>MY INNOVATIONS</h2>
-      </div>
-
-      <div class="projects-grid">
-        <article class="holo-card project-holo">
-          <div class="project-topbar">
-            <span class="project-id">PROJECT 01</span>
-            <span class="project-chip">API MODULE</span>
-          </div>
-
-          <div class="project-media">
-            <img src="assets/images/github-finder-preview.svg" alt="GitHub Profile Finder holographic interface preview" />
-          </div>
-
-          <h3>GitHub Profile Finder</h3>
-          <p class="project-desc">
-            An interactive application that fetches GitHub user information and displays profile details, repositories, followers and other public information.
-          </p>
-
-          <div class="tech-pills">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-            <span>GitHub API</span>
-          </div>
-
-          <div class="project-buttons">
-            <a href="https://github.com/praveenkumaru833-beep" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn-sm hud-btn-primary">
-              GITHUB &#8599;
-            </a>
-            <button type="button" id="open-finder-modal" class="hud-btn hud-btn-sm hud-btn-gold">
-              RUN LIVE SCAN
-            </button>
-          </div>
-        </article>
-
-        <article class="holo-card project-holo">
-          <div class="project-topbar">
-            <span class="project-id">PROJECT 02</span>
-            <span class="project-chip chip-gold">HUD SYSTEM</span>
-          </div>
-
-          <div class="project-media">
-            <img src="assets/images/project-portfolio.png" alt="Screenshot of Personal Developer Portfolio" />
-          </div>
-
-          <h3>Personal Developer Portfolio</h3>
-          <p class="project-desc">
-            A responsive portfolio showcasing my technical skills, projects and professional journey.
-          </p>
-
-          <div class="tech-pills">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-          </div>
-
-          <div class="project-buttons">
-            <a href="https://github.com/praveenkumaru833-beep" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn-sm hud-btn-primary">
-              GITHUB &#8599;
-            </a>
-            <a href="https://praveen-portfolio-2026.netlify.app/" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn-sm">
-              LIVE DEMO &#8599;
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 8. Experience - Mission Timeline -->
-    <section id="experience" class="hud-section section-anchor reveal">
-      <div class="section-head">
-        <span class="section-code">MODULE 04 // MISSION TIMELINE</span>
-        <h2>PROFESSIONAL EXPERIENCE</h2>
-      </div>
-
-      <div class="mission-timeline">
-        <article class="holo-card mission-card mission-active">
-          <div class="mission-node active" aria-hidden="true"></div>
-          <div class="mission-header">
-            <div>
-              <span class="mission-code">MISSION 01 // ACTIVE DEPLOYMENT</span>
-              <h3>Web Development Intern</h3>
-              <p class="mission-company">Upstar Softtech Private Limited &mdash; Bengaluru, Karnataka, India</p>
-            </div>
-            <div class="mission-status-group">
-              <span class="mission-status status-progress">MISSION STATUS: IN PROGRESS</span>
-              <span class="mission-meta">Duration: 3 Months &bull; Currently Working</span>
-            </div>
-          </div>
-          <p class="mission-desc">
-            Currently gaining practical experience in web development, frontend development, website design and modern web technologies.
-          </p>
-        </article>
-
-        <article class="holo-card mission-card">
-          <div class="mission-node" aria-hidden="true"></div>
-          <div class="mission-header">
-            <div>
-              <span class="mission-code">MISSION 02 // ARCHIVED LOG</span>
-              <h3>Full Stack Web Development Intern</h3>
-              <p class="mission-company">White &amp; Box Tech Products &amp; Services &mdash; Bengaluru, Karnataka, India</p>
-            </div>
-            <div class="mission-status-group">
-              <span class="mission-status status-complete">MISSION STATUS: COMPLETED</span>
-              <span class="mission-meta">Jun &ndash; Jul 2026</span>
-            </div>
-          </div>
-          <p class="mission-desc">
-            Worked on SRM EventNexus, a full-stack event management platform using React, TypeScript, Node.js, Express, and MongoDB with real-time features and third-party API integration.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 9. Contact - Establish Connection -->
-    <section id="contact" class="hud-section section-anchor reveal">
-      <div class="section-head">
-        <span class="section-code">MODULE 05 // SECURE UPLINK</span>
-        <h2>CONNECT WITH STARK SYSTEM</h2>
-      </div>
-
-      <div class="holo-card contact-grid">
-        <div class="contact-channel">
-          <p class="channel-kicker">&gt; ESTABLISH DIRECT UPLINK</p>
-          <h3>Communication Channels</h3>
-          <p class="channel-copy">
-            Available for web development collaborations, engineering discussions, and software developer opportunities.
-          </p>
-
-          <div class="uplink-list">
-            <div class="uplink-item">
-              <span class="uplink-label">DIRECT EMAIL</span>
-              <div class="uplink-value-row">
-                <a href="mailto:praveenkumaru833@gmail.com" class="hud-inline-link" id="direct-email">praveenkumaru833@gmail.com</a>
-                <button type="button" id="copy-email-btn" class="hud-btn hud-btn-xs">COPY</button>
-              </div>
-            </div>
-            <div class="uplink-item">
-              <span class="uplink-label">GITHUB REPOSITORY</span>
-              <a href="https://github.com/praveenkumaru833-beep" target="_blank" rel="noopener noreferrer" class="hud-inline-link">
-                github.com/praveenkumaru833-beep &#8599;
-              </a>
-            </div>
-            <div class="uplink-item">
-              <span class="uplink-label">LINKEDIN NETWORK</span>
-              <a href="https://www.linkedin.com/in/praveen-kumar-u-89a236349/" target="_blank" rel="noopener noreferrer" class="hud-inline-link">
-                linkedin.com/in/praveen-kumar-u-89a236349 &#8599;
-              </a>
-            </div>
-          </div>
-
-          <p class="backend-note">
-            Note: Because this portfolio runs purely on static HTML/CSS/JavaScript without a server backend, submitting the form validates your transmission and opens your email client via <code>mailto:</code> to deliver the message directly.
-          </p>
-        </div>
-
-        <form id="contact-form" class="hud-form" novalidate>
-          <div class="hud-field">
-            <label for="contact-name">NAME</label>
-            <input type="text" id="contact-name" name="name" placeholder="Enter your name" required />
-            <span class="field-error" id="error-name" aria-live="polite"></span>
-          </div>
-
-          <div class="hud-field">
-            <label for="contact-email">EMAIL</label>
-            <input type="email" id="contact-email" name="email" placeholder="you@domain.com" required />
-            <span class="field-error" id="error-email" aria-live="polite"></span>
-          </div>
-
-          <div class="hud-field">
-            <label for="contact-subject">SUBJECT</label>
-            <input type="text" id="contact-subject" name="subject" placeholder="Mission / Opportunity / Inquiry" required />
-            <span class="field-error" id="error-subject" aria-live="polite"></span>
-          </div>
-
-          <div class="hud-field">
-            <label for="contact-message">MESSAGE</label>
-            <textarea id="contact-message" name="message" rows="4" placeholder="Transmit your message..." required></textarea>
-            <span class="field-error" id="error-message" aria-live="polite"></span>
-          </div>
-
-          <button type="submit" class="hud-btn hud-btn-primary hud-submit">
-            <span>SEND MESSAGE</span>
-          </button>
-
-          <div class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden></div>
-        </form>
-      </div>
-    </section>
-
   </main>
 
-  <!-- 11. Footer -->
   <footer class="hud-footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <span class="footer-logo">STARK INDUSTRIES</span>
+        <span class="footer-logo">PRAVEEN KUMAR</span>
         <span class="footer-status">SYSTEM STATUS: ONLINE</span>
       </div>
 
@@ -563,29 +234,10 @@
     </div>
   </footer>
 
-  <!-- Interactive GitHub Profile Finder Lab Modal -->
-  <div class="hud-modal-backdrop" id="lab-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lab-modal-title">
-    <div class="hud-modal">
-      <div class="hud-modal-head">
-        <span class="section-code">STARK LAB // GITHUB API DIAGNOSTIC</span>
-        <button type="button" class="modal-close-btn" id="lab-modal-close" aria-label="Close GitHub Finder modal">&times;</button>
-      </div>
-      <h3 id="lab-modal-title">GitHub Profile Finder — Live Scanner</h3>
-      <p class="lab-modal-desc">Enter any GitHub username to fetch live profile details, repository count, and follower telemetry directly via the GitHub REST API.</p>
-      <div class="lab-search-row">
-        <input type="text" id="lab-username" value="praveenkumaru833-beep" placeholder="Enter GitHub username..." aria-label="GitHub username" />
-        <button type="button" id="lab-search-btn" class="hud-btn hud-btn-sm hud-btn-primary">SCAN USER</button>
-      </div>
-      <div id="lab-result" class="lab-result" aria-live="polite"></div>
-    </div>
-  </div>
-
-  <!-- Back to Top Button -->
   <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Return to top">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
   </button>
 
-  <!-- HUD Toast -->
   <div id="hud-toast" class="hud-toast" role="status" aria-live="polite" hidden></div>
 
   <script src="js/script.js" defer></script>

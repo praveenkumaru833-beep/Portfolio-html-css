@@ -1,23 +1,26 @@
-# STARK INDUSTRIES — Praveen Kumar Developer Portfolio
+# Praveen Kumar — Futuristic Developer HUD Portfolio
 
-A futuristic **Iron Man / JARVIS / Stark Industries** inspired developer portfolio built with **HTML5, CSS3, and Vanilla JavaScript**.
+A futuristic **Iron Man / J.A.R.V.I.S.** inspired multi-page developer portfolio built with **HTML5, CSS3, and Vanilla JavaScript**.
 
-## Features
+## Pages
 
-- **JARVIS HUD Interface**: Glassmorphic navigation bar (`HOME`, `ABOUT`, `SKILLS`, `PROJECTS`, `EXPERIENCE`, `CONTACT`), glowing active indicators, mobile drawer, and optional HUD sound effects (`SFX: OFF` by default).
-- **Animated Arc Reactor**: Multi-ring rotating SVG core with armor gold (`#D4A843`), arc reactor cyan (`#00D9FF`), and red HUD scanning sweep (`#B5121B`).
-- **Dynamic Background**: HTML5 Canvas dotted water-wave mesh, floating glowing particles, subtle red/blue energy waves, moving holographic grid, and mouse-following light + parallax.
-- **Developer Intelligence Profile**: Holographic dossier with animated scanline, education, interests, and GitHub profile link.
-- **Technology Arsenal**: Skill modules (`HTML5`, `CSS3`, `JavaScript`, `React.js`, `Node.js`, `Express.js`, `MongoDB`, `Git & GitHub`) with animated circular energy rings.
-- **Stark Innovation Lab**: Showcases **GitHub Profile Finder** (with a live REST API scanner modal) and **Personal Developer Portfolio**.
-- **Mission Timeline**: Features current **Web Development Intern** experience at **Upstar Softtech Private Limited** (Bengaluru, 3 Months) and previous full-stack internship at **White & Box Tech Products & Services**.
-- **Secure Uplink Contact**: Validated contact form using `mailto:` for static delivery, plus one-click email copy.
+- `index.html` — **Home**: Iron Man mask opening animation, Arc Reactor core, resume download, GitHub & LinkedIn IDs, and system status telemetry.
+- `about.html` — **About**: Holographic developer intelligence dossier, education, and professional interests.
+- `skills.html` — **Skills**: Technology Arsenal (`HTML5`, `CSS3`, `JavaScript`, `React.js`, `Node.js`, `Express.js`, `MongoDB`, `Git & GitHub`) with circular animated energy rings.
+- `projects.html` — **Projects**: Showcases **GitHub Profile Finder** (with live REST API scanner modal) and **Personal Developer Portfolio**.
+- `experience.html` — **Experience**: Mission timeline featuring current **Web Development Intern** role at **Upstar Softtech Private Limited** (Bengaluru, 3 Months) and previous internship at **White & Box Tech Products & Services**.
+- `contact.html` — **Contact**: Validated contact form using `mailto:` for static delivery, plus one-click email copy.
 
 ## Project Structure
 
 ```text
 Portfolio-html+css/
 ├── index.html
+├── about.html
+├── skills.html
+├── projects.html
+├── experience.html
+├── contact.html
 ├── css/
 │   └── style.css
 ├── js/
@@ -25,7 +28,8 @@ Portfolio-html+css/
 ├── assets/
 │   ├── images/
 │   │   ├── github-finder-preview.svg
-│   │   └── project-portfolio.png
+│   │   ├── project-portfolio.png
+│   │   └── stark-avatar.svg
 │   └── icons/
 │       ├── css3.svg
 │       ├── express.svg

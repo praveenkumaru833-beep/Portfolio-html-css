@@ -1,5 +1,5 @@
 /* ==========================================================================
-   STARK INDUSTRIES // J.A.R.V.I.S. DEVELOPER HUD STYLESHEET
+   J.A.R.V.I.S. DEVELOPER HUD STYLESHEET
    Palette: #05070D | #B5121B | #D4A843 | #00D9FF | #FFFFFF
    ========================================================================== */
 
@@ -128,84 +128,175 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   Boot Sequence Overlay & Scroll Progress
+   Iron Man Mask Opening Animation & Scroll Progress
    ========================================================================== */
 
-.boot-overlay {
+.mask-intro {
   position: fixed;
-  top: 86px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 260;
-  width: min(92vw, 520px);
-  pointer-events: auto;
-  transition: opacity 0.45s ease, transform 0.45s var(--ease-hud), visibility 0.45s ease;
+  inset: 0;
+  z-index: 500;
+  background: radial-gradient(circle at 50% 45%, #0c172b 0%, #05070D 68%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  transition: opacity 0.65s ease, transform 0.7s var(--ease-hud), visibility 0.65s ease;
 }
 
-.boot-overlay.is-done {
+.mask-intro.is-done {
   opacity: 0;
   visibility: hidden;
-  transform: translateX(-50%) translateY(-16px);
+  transform: scale(1.14);
   pointer-events: none;
 }
 
-.boot-panel {
+.mask-stage {
+  position: relative;
+  width: min(360px, 84vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.mask-reticle {
+  position: relative;
+  width: 240px;
+  height: 260px;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px 16px;
-  background: rgba(5, 7, 13, 0.92);
-  border: 1px solid var(--arc-blue);
-  border-radius: 10px;
-  box-shadow: 0 0 28px rgba(0, 217, 255, 0.25);
-  backdrop-filter: blur(12px);
+  justify-content: center;
 }
 
-.boot-ring {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 2px solid rgba(0, 217, 255, 0.25);
-  border-top-color: var(--arc-blue);
-  border-right-color: var(--stark-gold);
-  animation: spin-cw 0.9s linear infinite;
-  flex-shrink: 0;
+.mask-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 28px rgba(0, 217, 255, 0.25));
 }
 
-.boot-text-wrap {
-  flex: 1;
-  min-width: 0;
+.mask-ring-outer {
+  transform-origin: 120px 130px;
+  animation: spin-cw 14s linear infinite;
 }
 
-.boot-kicker {
+.mask-ring-inner {
+  transform-origin: 120px 130px;
+  animation: spin-ccw 9s linear infinite;
+}
+
+.mask-plate-left {
+  animation: plate-left-lock 0.85s var(--ease-hud) both;
+}
+
+.mask-plate-right {
+  animation: plate-right-lock 0.85s var(--ease-hud) both;
+}
+
+.mask-faceplate {
+  animation: faceplate-drop 0.9s var(--ease-hud) 0.2s both;
+}
+
+.mask-eye {
+  opacity: 0;
+  filter: drop-shadow(0 0 12px #00D9FF);
+  animation: eyes-ignite 0.7s ease 0.95s forwards;
+}
+
+.mask-visor-scan {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--arc-blue), var(--stark-gold), transparent);
+  box-shadow: 0 0 14px var(--arc-blue);
+  opacity: 0;
+  animation: mask-scan 1.2s ease-in-out 0.9s forwards;
+}
+
+@keyframes plate-left-lock {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes plate-right-lock {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes faceplate-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-22px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes eyes-ignite {
+  0% { opacity: 0; }
+  35% { opacity: 1; }
+  55% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+@keyframes mask-scan {
+  0% { top: 20%; opacity: 0; }
+  20% { opacity: 0.95; }
+  80% { opacity: 0.95; }
+  100% { top: 82%; opacity: 0; }
+}
+
+.mask-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mask-kicker {
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-size: 11px;
+  letter-spacing: 0.2em;
   color: var(--stark-gold);
 }
 
-.boot-status {
-  font-family: var(--font-mono);
-  font-size: 12px;
+.mask-status {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.12em;
   color: var(--arc-blue);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  text-shadow: 0 0 12px rgba(0, 217, 255, 0.5);
 }
 
-.boot-skip {
+.mask-skip {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
+  font-size: 11px;
+  letter-spacing: 0.14em;
   color: var(--text-soft);
-  background: transparent;
+  background: rgba(10, 16, 30, 0.8);
   border: 1px solid var(--border-hud);
-  padding: 4px 8px;
-  border-radius: 4px;
+  padding: 7px 14px;
+  border-radius: 6px;
   cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.boot-skip:hover {
+.mask-skip:hover {
   color: var(--arc-blue);
   border-color: var(--arc-blue);
 }
@@ -466,10 +557,35 @@ main,
   z-index: 2;
 }
 
+.page-main {
+  padding-top: 96px;
+  min-height: calc(100vh - 120px);
+}
+
+.page-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.page-breadcrumb a {
+  color: var(--arc-blue);
+  text-decoration: none;
+}
+
+.page-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
 .hud-section {
   max-width: var(--container);
   margin: 0 auto;
-  padding: 88px 24px;
+  padding: 58px 24px 88px;
 }
 
 .section-head {
@@ -726,7 +842,46 @@ main,
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.hero-profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-id-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-soft);
+  text-decoration: none;
+  background: rgba(10, 16, 30, 0.78);
+  border: 1px solid rgba(0, 217, 255, 0.25);
+  padding: 7px 13px;
+  border-radius: 6px;
+  transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--ease-hud);
+}
+
+.hero-id-chip:hover {
+  color: var(--arc-blue);
+  border-color: var(--arc-blue);
+  box-shadow: 0 0 16px rgba(0, 217, 255, 0.22);
+  transform: translateY(-2px);
+}
+
+.hero-id-chip svg {
+  color: var(--arc-blue);
+  flex-shrink: 0;
+}
+
+.hero-id-prefix {
+  color: var(--stark-gold);
+  font-weight: 600;
 }
 
 /* Arc Reactor */

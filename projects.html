@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Praveen Kumar | Developer HUD</title>
+  <meta name="description" content="Projects by Praveen Kumar — GitHub Profile Finder (HTML, CSS, JavaScript, GitHub API) and Personal Developer Portfolio." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%2305070D%22/><circle cx=%2250%22 cy=%2250%22 r=%2232%22 fill=%22none%22 stroke=%22%2300D9FF%22 stroke-width=%226%22/><circle cx=%2250%22 cy=%2250%22 r=%2214%22 fill=%22%2300D9FF%22/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body id="top">
+
+  <canvas id="stark-bg-canvas" class="stark-bg-canvas" aria-hidden="true"></canvas>
+  <div class="holo-grid" id="holo-grid" aria-hidden="true"></div>
+  <div class="energy-veil" aria-hidden="true"></div>
+  <div class="cursor-light" id="cursor-light" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="navbar" id="navbar">
+    <nav class="nav-inner" aria-label="Primary HUD Navigation">
+      <a href="index.html" class="nav-brand">
+        <span class="brand-core" aria-hidden="true"><span class="brand-core-inner"></span></span>
+        <span class="brand-text">
+          <span class="brand-title">PRAVEEN KUMAR</span>
+          <span class="brand-sub">DEV // HUD OS</span>
+        </span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="index.html" class="nav-link">HOME</a>
+        <a href="about.html" class="nav-link">ABOUT</a>
+        <a href="skills.html" class="nav-link">SKILLS</a>
+        <a href="projects.html" class="nav-link active" aria-current="page">PROJECTS</a>
+        <a href="experience.html" class="nav-link">EXPERIENCE</a>
+        <a href="contact.html" class="nav-link">CONTACT</a>
+      </div>
+
+      <div class="nav-controls">
+        <button type="button" id="sound-toggle" class="sound-toggle" aria-pressed="false" aria-label="Toggle HUD sound effects">
+          <span class="sound-dot" aria-hidden="true"></span>
+          <span class="sound-label">SFX: OFF</span>
+        </button>
+
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="index.html" class="mobile-link">HOME</a>
+      <a href="about.html" class="mobile-link">ABOUT</a>
+      <a href="skills.html" class="mobile-link">SKILLS</a>
+      <a href="projects.html" class="mobile-link active" aria-current="page">PROJECTS</a>
+      <a href="experience.html" class="mobile-link">EXPERIENCE</a>
+      <a href="contact.html" class="mobile-link">CONTACT</a>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section id="projects" class="hud-section reveal">
+      <div class="page-breadcrumb">
+        <a href="index.html">HOME</a><span>/</span><span>PROJECTS</span>
+      </div>
+
+      <div class="section-head">
+        <span class="section-code">MODULE 03 // INNOVATION LAB</span>
+        <h2>MY INNOVATIONS</h2>
+      </div>
+
+      <div class="projects-grid">
+        <article class="holo-card project-holo">
+          <div class="project-topbar">
+            <span class="project-id">PROJECT 01</span>
+            <span class="project-chip">API MODULE</span>
+          </div>
+
+          <div class="project-media">
+            <img src="assets/images/github-finder-preview.svg" alt="GitHub Profile Finder holographic interface preview" />
+          </div>
+
+          <h3>GitHub Profile Finder</h3>
+          <p class="project-desc">
+            An interactive application that fetches GitHub user information and displays profile details, repositories, followers and other public information.
+          </p>
+
+          <div class="tech-pills">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>GitHub API</span>
+          </div>
+
+          <div class="project-buttons">
+            <a href="https://github.com/praveenkumaru833-beep" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn-sm hud-btn-primary">
+              GITHUB &#8599;
+            </a>
+            <button type="button" id="open-finder-modal" class="hud-btn hud-btn-sm hud-btn-gold">
+              RUN LIVE SCAN
+            </button>
+          </div>
+        </article>
+
+        <article class="holo-card project-holo">
+          <div class="project-topbar">
+            <span class="project-id">PROJECT 02</span>
+            <span class="project-chip chip-gold">HUD SYSTEM</span>
+          </div>
+
+          <div class="project-media">
+            <img src="assets/images/project-portfolio.png" alt="Screenshot of Personal Developer Portfolio" />
+          </div>
+
+          <h3>Personal Developer Portfolio</h3>
+          <p class="project-desc">
+            A responsive portfolio showcasing my technical skills, projects and professional journey.
+          </p>
+
+          <div class="tech-pills">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+          </div>
+
+          <div class="project-buttons">
+            <a href="https://github.com/praveenkumaru833-beep" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn-sm hud-btn-primary">
+              GITHUB &#8599;
+            </a>
+            <a href="https://praveen-portfolio-2026.netlify.app/" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn-sm">
+              LIVE DEMO &#8599;
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hud-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">PRAVEEN KUMAR</span>
+        <span class="footer-status">SYSTEM STATUS: ONLINE</span>
+      </div>
+      <p class="footer-credit">Designed &amp; Developed by Praveen Kumar</p>
+      <div class="footer-socials">
+        <a href="https://github.com/praveenkumaru833-beep" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/praveen-kumar-u-89a236349/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+        </a>
+        <a href="mailto:praveenkumaru833@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive GitHub Profile Finder Lab Modal -->
+  <div class="hud-modal-backdrop" id="lab-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lab-modal-title">
+    <div class="hud-modal">
+      <div class="hud-modal-head">
+        <span class="section-code">INNOVATION LAB // GITHUB API DIAGNOSTIC</span>
+        <button type="button" class="modal-close-btn" id="lab-modal-close" aria-label="Close GitHub Finder modal">&times;</button>
+      </div>
+      <h3 id="lab-modal-title">GitHub Profile Finder — Live Scanner</h3>
+      <p class="lab-modal-desc">Enter any GitHub username to fetch live profile details, repository count, and follower telemetry directly via the GitHub REST API.</p>
+      <div class="lab-search-row">
+        <input type="text" id="lab-username" value="praveenkumaru833-beep" placeholder="Enter GitHub username..." aria-label="GitHub username" />
+        <button type="button" id="lab-search-btn" class="hud-btn hud-btn-sm hud-btn-primary">SCAN USER</button>
+      </div>
+      <div id="lab-result" class="lab-result" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Return to top">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <div id="hud-toast" class="hud-toast" role="status" aria-live="polite" hidden></div>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
