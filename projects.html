@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Praveen Kumar U</title>
+  <meta name="description" content="Web development projects by Praveen Kumar U, including GitHub Profile Finder and Personal Portfolio Website." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230a0f18%22/><text x=%2250%22 y=%2266%22 font-size=%2254%22 fill=%22%232dd4bf%22 text-anchor=%22middle%22 font-family=%22monospace%22>P</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        var systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', savedTheme || (systemPrefersDark ? 'dark' : 'light'));
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body id="top">
+
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <nav class="navbar" id="navbar" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="nav-logo-mark" aria-hidden="true">PK</span>
+        <span class="nav-logo-text">Praveen Kumar U</span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="skills.html" class="nav-link">Skills</a>
+        <a href="experience.html" class="nav-link">Experience</a>
+        <a href="projects.html" class="nav-link active" aria-current="page">Projects</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="theme-icon theme-icon-light" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-icon theme-icon-dark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="about.html" class="mobile-link">About</a>
+      <a href="skills.html" class="mobile-link">Skills</a>
+      <a href="experience.html" class="mobile-link">Experience</a>
+      <a href="projects.html" class="mobile-link active" aria-current="page">Projects</a>
+      <a href="contact.html" class="mobile-link">Contact</a>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <canvas id="wave-canvas" class="wave-canvas" aria-hidden="true"></canvas>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Projects</span></div>
+      <h1>Projects</h1>
+      <p class="page-hero-sub">Practical applications built with HTML, CSS, JavaScript, and public REST APIs.</p>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="section reveal">
+      <div class="section-header">
+        <span class="section-kicker">Showcase</span>
+        <h2>Completed &amp; Upcoming Work</h2>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card" data-project="github-finder">
+          <span class="badge">JavaScript</span>
+          <div class="project-thumb">
+            <div class="finder-preview" aria-label="GitHub Profile Finder UI preview">
+              <div class="finder-bar">
+                <span class="finder-bar-dot"></span>
+                <span>github.com/users/praveenkumaru833-beep</span>
+              </div>
+              <div class="finder-profile-mock">
+                <div class="finder-avatar-mock">GH</div>
+                <div class="finder-lines">
+                  <div class="finder-name-mock">GitHub Profile Finder</div>
+                  <div class="finder-stats-mock">Repos &bull; Followers &bull; Bio &bull; Live API</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3>GitHub Profile Finder</h3>
+          <p>
+            A web application built with HTML, CSS, and vanilla JavaScript that fetches live user data from the GitHub REST API, displaying profile details, follower metrics, and public repositories.
+          </p>
+          <div class="tag-row small">
+            <span class="tag tag-solid">HTML5</span>
+            <span class="tag tag-solid">CSS3</span>
+            <span class="tag tag-solid">JavaScript</span>
+            <span class="tag tag-outline">GitHub API</span>
+          </div>
+          <div class="project-actions">
+            <button type="button" class="project-link project-detail-btn" data-project-id="github-finder">
+              Case study &rarr;
+            </button>
+            <a href="https://github.com/praveenkumaru833-beep" target="_blank" rel="noopener noreferrer" class="project-link secondary">
+              GitHub &#8599;
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card" data-project="portfolio">
+          <span class="badge">Featured</span>
+          <div class="project-thumb">
+            <img src="project-portfolio.png" alt="Screenshot of personal portfolio website" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="project-thumb-fallback"><span>Preview unavailable</span></div>
+          </div>
+          <h3>Personal Portfolio Website</h3>
+          <p>
+            Multi-page portfolio built from scratch with HTML, CSS, and vanilla JavaScript—featuring a dotted water wave canvas, light/dark themes, and interactive UI components.
+          </p>
+          <div class="tag-row small">
+            <span class="tag tag-solid">HTML5</span>
+            <span class="tag tag-solid">CSS3</span>
+            <span class="tag tag-solid">JavaScript</span>
+          </div>
+          <div class="project-actions">
+            <button type="button" class="project-link project-detail-btn" data-project-id="portfolio">
+              Case study &rarr;
+            </button>
+            <a href="https://praveen-portfolio-2026.netlify.app/" target="_blank" rel="noopener noreferrer" class="project-link secondary">
+              Live site &#8599;
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card placeholder">
+          <div class="placeholder-top">
+            <span class="roadmap-badge">Next Milestone</span>
+            <span class="roadmap-pct">MERN Stack</span>
+          </div>
+          <h3>Full-Stack MERN Application</h3>
+          <p>
+            Next up on my roadmap: building an end-to-end React, Node.js, Express, and MongoDB application following my JavaScript projects and Bengaluru internships.
+          </p>
+          <div class="roadmap-bar" aria-label="MERN roadmap progress">
+            <div class="roadmap-bar-fill"></div>
+          </div>
+          <div class="tag-row small">
+            <span class="tag tag-outline">React</span>
+            <span class="tag tag-outline">Node.js</span>
+            <span class="tag tag-outline">Express</span>
+            <span class="tag tag-outline">MongoDB</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html">Skills</a>
+        <a href="experience.html">Experience</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="current-year">2026</span> Praveen Kumar U. Built with HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div class="modal-backdrop" id="project-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <span class="modal-kicker" id="modal-kicker">Project Case Study</span>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <h3 id="modal-title">Project Title</h3>
+      <p id="modal-summary" class="modal-summary"></p>
+      <ul id="modal-highlights" class="modal-highlights"></ul>
+      <div id="modal-tags" class="tag-row small"></div>
+      <div class="modal-footer">
+        <a id="modal-live-link" href="https://github.com/praveenkumaru833-beep" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Link &#8599;</a>
+        <button type="button" class="btn" id="modal-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
