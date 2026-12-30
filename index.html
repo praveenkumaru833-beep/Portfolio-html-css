@@ -12,7 +12,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230a0f18%22/><text x=%2250%22 y=%2266%22 font-size=%2254%22 fill=%22%232dd4bf%22 text-anchor=%22middle%22 font-family=%22monospace%22>P</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script>
     (function () {
@@ -77,49 +77,60 @@
 
   <header class="hero">
     <div class="hero-glow" aria-hidden="true"></div>
-    <div class="hero-inner">
-      <div class="hero-top-row">
-        <div class="avatar">
-          <img src="profile.jpg" alt="Praveen Kumar U" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-          <span class="avatar-fallback">PK</span>
+    <div class="hero-inner hero-layout">
+      <div class="hero-content">
+        <div class="hero-top-row">
+          <span class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Web Dev Intern @ Upstars Softech · Bengaluru
+          </span>
         </div>
-        <span class="status-pill">
-          <span class="status-dot" aria-hidden="true"></span>
-          Web Dev Intern @ Upstars Softech · Bengaluru
-        </span>
+
+        <p class="prompt">
+          <span class="prompt-symbol" aria-hidden="true">&gt;</span>
+          <span>whoami</span>
+          <span class="prompt-cursor" aria-hidden="true">_</span>
+        </p>
+
+        <h1>Praveen Kumar U</h1>
+
+        <p class="role">
+          <span id="typed-role">Web Development Intern &amp; Final-year CSE Student</span><span class="typed-caret" aria-hidden="true">|</span>
+        </p>
+
+        <p class="hero-desc">
+          Currently a 3-month Web Development Intern at Upstars Softech Private Limited in Bengaluru.
+          I build clean web interfaces with HTML, CSS, and JavaScript on my path toward full-stack MERN engineering.
+        </p>
+
+        <div class="hero-links">
+          <a href="projects.html" class="btn btn-primary">Explore Projects &rarr;</a>
+          <a href="https://github.com/praveenkumaru833-beep" target="_blank" rel="noopener noreferrer" class="btn">
+            <svg class="btn-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/praveen-kumar-u-89a236349/" target="_blank" rel="noopener noreferrer" class="btn">
+            <svg class="btn-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+            LinkedIn
+          </a>
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            <svg class="btn-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Resume
+          </a>
+        </div>
       </div>
 
-      <p class="prompt">
-        <span class="prompt-symbol" aria-hidden="true">&gt;</span>
-        <span>whoami</span>
-        <span class="prompt-cursor" aria-hidden="true">_</span>
-      </p>
-
-      <h1>Praveen Kumar U</h1>
-
-      <p class="role">
-        <span id="typed-role">Web Development Intern &amp; Final-year CSE Student</span><span class="typed-caret" aria-hidden="true">|</span>
-      </p>
-
-      <p class="hero-desc">
-        Currently a 3-month Web Development Intern at Upstars Softech Private Limited in Bengaluru.
-        I build clean web interfaces with HTML, CSS, and JavaScript on my path toward full-stack MERN engineering.
-      </p>
-
-      <div class="hero-links">
-        <a href="projects.html" class="btn btn-primary">Explore Projects &rarr;</a>
-        <a href="https://github.com/praveenkumaru833-beep" target="_blank" rel="noopener noreferrer" class="btn">
-          <svg class="btn-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/praveen-kumar-u-89a236349/" target="_blank" rel="noopener noreferrer" class="btn">
-          <svg class="btn-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
-          LinkedIn
-        </a>
-        <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-          <svg class="btn-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          Resume
-        </a>
+      <div class="hero-visual">
+        <div class="hero-portrait-card">
+          <div class="hero-portrait-frame">
+            <img id="hero-portrait-img" src="profile.jpg" alt="Praveen Kumar U" />
+            <div class="hero-portrait-fallback" id="hero-portrait-fallback" aria-hidden="true">
+              <span class="portrait-initials">PK</span>
+              <span class="portrait-fallback-hint">Add photo in Admin</span>
+            </div>
+          </div>
+          <div class="hero-portrait-caption" id="hero-portrait-caption" hidden></div>
+        </div>
       </div>
     </div>
   </header>

@@ -19,6 +19,7 @@
     profile: {
       name: 'Praveen Kumar U',
       avatarUrl: 'profile.jpg',
+      portraitCaption: '',
       statusPill: 'Web Dev Intern @ Upstars Softech · Bengaluru',
       promptText: 'whoami',
       roles: [
@@ -341,12 +342,38 @@
     return '';
   }
 
+  function repairShiftedProfile(data) {
+    if (!isPlainObject(data)) return data;
+    var meta = data.meta || {};
+    var prof = data.profile || {};
+    var shifted =
+      (typeof meta.logoMark === 'string' && meta.logoMark.trim().length > 4) ||
+      (typeof meta.brandName === 'string' && meta.brandName.trim() === 'PK') ||
+      (typeof prof.statusPill === 'string' && prof.statusPill.trim() === 'whoami');
+    if (shifted) {
+      meta.brandName = DEFAULT_DATA.meta.brandName;
+      meta.logoMark = DEFAULT_DATA.meta.logoMark;
+      prof.name = DEFAULT_DATA.profile.name;
+      prof.statusPill = DEFAULT_DATA.profile.statusPill;
+      prof.promptText = DEFAULT_DATA.profile.promptText;
+      if (prof.portraitCaption === DEFAULT_DATA.profile.name) {
+        prof.portraitCaption = '';
+      }
+      data.meta = meta;
+      data.profile = prof;
+      try {
+        global.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+    return data;
+  }
+
   function load() {
     try {
       var raw = global.localStorage.getItem(STORAGE_KEY);
       if (!raw) return deepClone(DEFAULT_DATA);
       var parsed = JSON.parse(raw);
-      return mergeWithDefaults(DEFAULT_DATA, parsed);
+      return repairShiftedProfile(mergeWithDefaults(DEFAULT_DATA, parsed));
     } catch (err) {
       return deepClone(DEFAULT_DATA);
     }
@@ -433,6 +460,9 @@
       '\n\n' +
       '  ' +
       sanitizeUrl.toString() +
+      '\n\n' +
+      '  ' +
+      repairShiftedProfile.toString() +
       '\n\n' +
       '  ' +
       load.toString() +

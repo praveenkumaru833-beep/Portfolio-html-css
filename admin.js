@@ -215,20 +215,324 @@
     });
   }
 
+  /* --------------------------------------------------------------------------
+     Interactive Canvas Image Cropper Modal
+     -------------------------------------------------------------------------- */
+  var cropModal = document.getElementById('crop-modal');
+  var cropCanvas = document.getElementById('crop-canvas');
+  var cropStage = document.getElementById('crop-stage');
+  var cropZoomInput = document.getElementById('crop-zoom');
+  var cropZoomVal = document.getElementById('crop-zoom-val');
+  var cropAspectRow = document.getElementById('crop-aspect-row');
+  var cropVignetteChk = document.getElementById('crop-vignette');
+  var cropState = {
+    img: null,
+    aspect: 0.8,
+    zoom: 1,
+    panX: 0,
+    panY: 0,
+    maxWidth: 900,
+    quality: 0.85,
+    isDragging: false,
+    startX: 0,
+    startY: 0,
+    startPanX: 0,
+    startPanY: 0,
+    onApply: null,
+    stageW: 540,
+    stageH: 340,
+  };
+
+  function getCropBox() {
+    var pad = 28;
+    var availW = Math.max(120, cropState.stageW - pad * 2);
+    var availH = Math.max(120, cropState.stageH - pad * 2);
+    var boxW = availW;
+    var boxH = boxW / cropState.aspect;
+    if (boxH > availH) {
+      boxH = availH;
+      boxW = boxH * cropState.aspect;
+    }
+    return {
+      x: (cropState.stageW - boxW) / 2,
+      y: (cropState.stageH - boxH) / 2,
+      w: boxW,
+      h: boxH,
+    };
+  }
+
+  function getCoverMetrics(box) {
+    var img = cropState.img;
+    if (!img) return { drawW: box.w, drawH: box.h, x: box.x, y: box.y };
+    var baseScale = Math.max(box.w / img.naturalWidth, box.h / img.naturalHeight);
+    var scale = baseScale * cropState.zoom;
+    var drawW = img.naturalWidth * scale;
+    var drawH = img.naturalHeight * scale;
+    var maxPanX = Math.max(0, (drawW - box.w) / 2);
+    var maxPanY = Math.max(0, (drawH - box.h) / 2);
+    cropState.panX = Math.max(-maxPanX, Math.min(maxPanX, cropState.panX));
+    cropState.panY = Math.max(-maxPanY, Math.min(maxPanY, cropState.panY));
+    return {
+      drawW: drawW,
+      drawH: drawH,
+      x: box.x + (box.w - drawW) / 2 + cropState.panX,
+      y: box.y + (box.h - drawH) / 2 + cropState.panY,
+      scale: scale,
+    };
+  }
+
+  function drawCropCanvas() {
+    if (!cropCanvas || !cropState.img) return;
+    var rect = cropStage.getBoundingClientRect();
+    var w = Math.max(240, Math.round(rect.width || 540));
+    var h = Math.max(200, Math.round(rect.height || 340));
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cropState.stageW = w;
+    cropState.stageH = h;
+    cropCanvas.width = w * dpr;
+    cropCanvas.height = h * dpr;
+    var ctx = cropCanvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    ctx.fillStyle = '#0b1120';
+    ctx.fillRect(0, 0, w, h);
+
+    var box = getCropBox();
+    var m = getCoverMetrics(box);
+    ctx.drawImage(cropState.img, m.x, m.y, m.drawW, m.drawH);
+
+    if (cropVignetteChk && cropVignetteChk.checked) {
+      var vig = ctx.createRadialGradient(
+        box.x + box.w / 2,
+        box.y + box.h * 0.4,
+        box.w * 0.25,
+        box.x + box.w / 2,
+        box.y + box.h * 0.5,
+        box.h * 0.72
+      );
+      vig.addColorStop(0, 'rgba(9, 13, 22, 0)');
+      vig.addColorStop(1, 'rgba(9, 13, 22, 0.42)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(box.x, box.y, box.w, box.h);
+    }
+
+    // Dimmed overlay outside crop box
+    ctx.fillStyle = 'rgba(2, 6, 23, 0.62)';
+    ctx.beginPath();
+    ctx.rect(0, 0, w, h);
+    ctx.rect(box.x, box.y, box.w, box.h);
+    ctx.fill('evenodd');
+
+    // Rule-of-thirds guides
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(box.x + box.w / 3, box.y);
+    ctx.lineTo(box.x + box.w / 3, box.y + box.h);
+    ctx.moveTo(box.x + (box.w * 2) / 3, box.y);
+    ctx.lineTo(box.x + (box.w * 2) / 3, box.y + box.h);
+    ctx.moveTo(box.x, box.y + box.h / 3);
+    ctx.lineTo(box.x + box.w, box.y + box.h / 3);
+    ctx.moveTo(box.x, box.y + (box.h * 2) / 3);
+    ctx.lineTo(box.x + box.w, box.y + (box.h * 2) / 3);
+    ctx.stroke();
+
+    // Crisp crop border
+    ctx.strokeStyle = '#2dd4bf';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(box.x, box.y, box.w, box.h);
+  }
+
+  function syncCropRatioButtons() {
+    if (!cropAspectRow) return;
+    cropAspectRow.querySelectorAll('.crop-ratio-btn').forEach(function (btn) {
+      var r = Number(btn.dataset.ratio);
+      btn.classList.toggle('active', Math.abs(r - cropState.aspect) < 0.02);
+    });
+  }
+
+  function resetCropTransform() {
+    cropState.zoom = 1;
+    cropState.panX = 0;
+    cropState.panY = 0;
+    if (cropZoomInput) cropZoomInput.value = '1';
+    if (cropZoomVal) cropZoomVal.textContent = '1.00×';
+    drawCropCanvas();
+  }
+
+  function closeCropper() {
+    if (!cropModal) return;
+    cropModal.hidden = true;
+    cropModal.setAttribute('aria-hidden', 'true');
+    cropState.img = null;
+    cropState.onApply = null;
+    cropState.isDragging = false;
+    if (editorModal.hidden && confirmModal.hidden) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  function openCropper(src, opts) {
+    if (!cropModal || !src) return;
+    var safe = Store.sanitizeUrl(src, true);
+    if (!safe) {
+      showToast('Invalid image source.');
+      return;
+    }
+    var img = new Image();
+    if (/^https?:\/\//i.test(safe)) {
+      img.crossOrigin = 'anonymous';
+    }
+    img.onerror = function () {
+      showToast('Cannot load image for cropping. Try uploading the file directly.');
+    };
+    img.onload = function () {
+      cropState.img = img;
+      cropState.aspect = (opts && opts.aspectRatio) || 0.8;
+      cropState.maxWidth = (opts && opts.maxWidth) || 900;
+      cropState.quality = (opts && opts.quality) || 0.85;
+      cropState.onApply = (opts && opts.onApply) || null;
+      cropModal.hidden = false;
+      cropModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      syncCropRatioButtons();
+      window.requestAnimationFrame(resetCropTransform);
+    };
+    img.src = safe;
+  }
+
+  if (cropAspectRow) {
+    cropAspectRow.addEventListener('click', function (e) {
+      var btn = e.target.closest('.crop-ratio-btn');
+      if (!btn) return;
+      cropState.aspect = Number(btn.dataset.ratio) || 1;
+      syncCropRatioButtons();
+      drawCropCanvas();
+    });
+  }
+
+  if (cropZoomInput) {
+    cropZoomInput.addEventListener('input', function () {
+      cropState.zoom = Number(cropZoomInput.value) || 1;
+      if (cropZoomVal) cropZoomVal.textContent = cropState.zoom.toFixed(2) + '×';
+      drawCropCanvas();
+    });
+  }
+
+  if (cropStage) {
+    cropStage.addEventListener('pointerdown', function (e) {
+      if (!cropState.img) return;
+      cropState.isDragging = true;
+      cropState.startX = e.clientX;
+      cropState.startY = e.clientY;
+      cropState.startPanX = cropState.panX;
+      cropState.startPanY = cropState.panY;
+      if (cropStage.setPointerCapture) cropStage.setPointerCapture(e.pointerId);
+    });
+    cropStage.addEventListener('pointermove', function (e) {
+      if (!cropState.isDragging) return;
+      cropState.panX = cropState.startPanX + (e.clientX - cropState.startX);
+      cropState.panY = cropState.startPanY + (e.clientY - cropState.startY);
+      drawCropCanvas();
+    });
+    var stopDrag = function () {
+      cropState.isDragging = false;
+    };
+    cropStage.addEventListener('pointerup', stopDrag);
+    cropStage.addEventListener('pointercancel', stopDrag);
+  }
+
+  window.addEventListener('resize', function () {
+    if (cropModal && !cropModal.hidden && cropState.img) drawCropCanvas();
+  });
+
+  document.getElementById('crop-headshot-btn').addEventListener('click', function () {
+    cropState.aspect = 0.8;
+    cropState.zoom = 1.45;
+    cropState.panX = 0;
+    cropState.panY = 42;
+    if (cropZoomInput) cropZoomInput.value = '1.45';
+    if (cropZoomVal) cropZoomVal.textContent = '1.45×';
+    syncCropRatioButtons();
+    drawCropCanvas();
+  });
+  if (cropVignetteChk) {
+    cropVignetteChk.addEventListener('change', drawCropCanvas);
+  }
+  document.getElementById('crop-reset-btn').addEventListener('click', resetCropTransform);
+  document.getElementById('crop-modal-close').addEventListener('click', closeCropper);
+  document.getElementById('crop-cancel-btn').addEventListener('click', closeCropper);
+  cropModal.addEventListener('click', function (e) {
+    if (e.target === cropModal) closeCropper();
+  });
+
+  document.getElementById('crop-apply-btn').addEventListener('click', function () {
+    if (!cropState.img) return;
+    try {
+      var box = getCropBox();
+      var m = getCoverMetrics(box);
+      var srcX = (box.x - m.x) / m.scale;
+      var srcY = (box.y - m.y) / m.scale;
+      var srcW = box.w / m.scale;
+      var srcH = box.h / m.scale;
+
+      var outW = Math.min(cropState.maxWidth, Math.max(120, Math.round(srcW)));
+      var outH = Math.max(120, Math.round(outW / cropState.aspect));
+
+      var outCanvas = document.createElement('canvas');
+      outCanvas.width = outW;
+      outCanvas.height = outH;
+      var octx = outCanvas.getContext('2d');
+      octx.fillStyle = '#0f172a';
+      octx.fillRect(0, 0, outW, outH);
+      octx.drawImage(cropState.img, srcX, srcY, srcW, srcH, 0, 0, outW, outH);
+
+      if (cropVignetteChk && cropVignetteChk.checked) {
+        var ovig = octx.createRadialGradient(
+          outW / 2,
+          outH * 0.4,
+          outW * 0.25,
+          outW / 2,
+          outH * 0.5,
+          outH * 0.72
+        );
+        ovig.addColorStop(0, 'rgba(9, 13, 22, 0)');
+        ovig.addColorStop(1, 'rgba(9, 13, 22, 0.42)');
+        octx.fillStyle = ovig;
+        octx.fillRect(0, 0, outW, outH);
+      }
+
+      var dataUrl = outCanvas.toDataURL('image/jpeg', cropState.quality);
+      var approxKb = Math.round((dataUrl.length * 0.75) / 1024);
+      var cb = cropState.onApply;
+      closeCropper();
+      if (typeof cb === 'function') {
+        cb(dataUrl, outW + '×' + outH + 'px · ~' + approxKb + ' KB');
+      }
+      showToast('Cropped & ready (' + outW + '×' + outH + 'px)');
+    } catch (err) {
+      showToast('Cannot export cropped image from this external URL. Upload the file directly instead.');
+    }
+  });
+
   function createImageUploader(options) {
     var currentUrl = options.value || '';
     var maxWidth = options.maxWidth || 1000;
-    var quality = options.quality || 0.8;
+    var quality = options.quality || 0.84;
     var isAvatar = Boolean(options.avatar);
+    var isPortrait = Boolean(options.portrait);
+    var aspectRatio = options.aspectRatio || (isPortrait ? 0.8 : isAvatar ? 1 : 1.6);
     var onChange = options.onChange || function () {};
 
+    var modeClass = isPortrait ? ' portrait-mode' : isAvatar ? ' avatar-mode' : '';
     var wrap = el('div', {
-      className: 'image-uploader' + (isAvatar ? ' avatar-mode' : ''),
+      className: 'image-uploader' + modeClass,
     });
 
     var previewBox = el('div', { className: 'image-preview-box' });
     var urlInput = el('input', {
       type: 'text',
+      autocomplete: 'off',
       placeholder: options.placeholder || 'Image URL or path (e.g., project-portfolio.png)',
       value: currentUrl.indexOf('data:image/') === 0 ? '' : currentUrl,
     });
@@ -238,6 +542,21 @@
       className: 'file-input-hidden',
     });
     var hintEl = el('div', { className: 'form-hint' });
+    var uploadBtn = el('button', {
+      type: 'button',
+      className: 'btn btn-sm',
+      textContent: currentUrl ? 'Replace' : 'Upload Image',
+    });
+    var cropBtn = el('button', {
+      type: 'button',
+      className: 'btn btn-sm',
+      textContent: 'Crop',
+    });
+    var removeBtn = el('button', {
+      type: 'button',
+      className: 'btn btn-sm btn-danger',
+      textContent: 'Remove',
+    });
 
     function updatePreview(val, infoText) {
       currentUrl = val || '';
@@ -251,37 +570,79 @@
         });
         previewBox.appendChild(img);
       } else {
-        previewBox.appendChild(el('span', { textContent: isAvatar ? 'No Photo' : 'No Image' }));
+        previewBox.appendChild(el('span', { textContent: isPortrait ? '4:5 Photo' : isAvatar ? 'No Icon' : 'No Image' }));
       }
+
+      uploadBtn.textContent = currentUrl ? 'Replace' : 'Upload Image';
+      cropBtn.disabled = !safe;
+      removeBtn.disabled = !currentUrl;
 
       if (currentUrl.indexOf('data:image/') === 0) {
         var kb = Math.round((currentUrl.length * 0.75) / 1024);
         hintEl.textContent =
-          'Uploaded image stored in browser (' + (infoText || '~' + kb + ' KB') + '). Drag a new file or remove.';
+          'Ready (' + (infoText || '~' + kb + ' KB') + '). Use Crop to re-frame, then click Save.';
         urlInput.value = '';
-        urlInput.placeholder = 'Using uploaded image (type a URL here to replace)';
+        urlInput.placeholder = 'Using uploaded image (paste a URL to replace)';
       } else if (currentUrl) {
-        hintEl.textContent = 'Using image path/URL: ' + currentUrl;
+        hintEl.textContent = 'Path/URL: ' + currentUrl;
       } else {
-        hintEl.textContent = options.hint || 'Upload an image (drag & drop supported) or paste a URL / file path.';
+        hintEl.textContent = options.hint || 'Upload a file (opens cropper) or paste an image URL/path.';
         urlInput.placeholder = options.placeholder || 'Image URL or path (e.g., project-portfolio.png)';
       }
       onChange(currentUrl);
     }
 
+    function openCropForSource(src) {
+      openCropper(src, {
+        aspectRatio: aspectRatio,
+        maxWidth: maxWidth,
+        quality: quality,
+        onApply: function (croppedDataUrl, info) {
+          updatePreview(croppedDataUrl, info);
+        },
+      });
+    }
+
     function handleFiles(files) {
       if (!files || !files[0]) return;
-      hintEl.textContent = 'Optimizing image...';
-      readAndCompressImage(files[0], maxWidth, quality)
-        .then(function (res) {
-          updatePreview(res.dataUrl, res.info);
-          showToast('Image ready (' + res.info + ')');
-        })
-        .catch(function (err) {
-          hintEl.textContent = err.message || 'Image upload failed.';
-          showToast(err.message || 'Image upload failed');
-        });
+      var file = files[0];
+      if (!file.type || file.type.indexOf('image/') !== 0) {
+        showToast('Please select a valid image file.');
+        return;
+      }
+      if (file.type === 'image/svg+xml' || file.type === 'image/gif') {
+        hintEl.textContent = 'Reading image...';
+        readAndCompressImage(file, maxWidth, quality)
+          .then(function (res) {
+            updatePreview(res.dataUrl, res.info);
+            showToast('Image ready (' + res.info + ')');
+          })
+          .catch(function (err) {
+            hintEl.textContent = err.message || 'Image upload failed.';
+            showToast(err.message || 'Image upload failed');
+          });
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function () {
+        openCropForSource(String(reader.result || ''));
+      };
+      reader.onerror = function () {
+        showToast('Failed to read image file.');
+      };
+      reader.readAsDataURL(file);
     }
+
+    uploadBtn.addEventListener('click', function () {
+      fileInput.click();
+    });
+    cropBtn.addEventListener('click', function () {
+      if (currentUrl) openCropForSource(currentUrl);
+    });
+    removeBtn.addEventListener('click', function () {
+      urlInput.value = '';
+      updatePreview('');
+    });
 
     fileInput.addEventListener('change', function () {
       handleFiles(fileInput.files);
@@ -312,27 +673,8 @@
       }
     });
 
-    var uploadBtn = el('button', {
-      type: 'button',
-      className: 'btn btn-sm',
-      textContent: currentUrl ? 'Replace Image' : 'Upload Image',
-      onClick: function () {
-        fileInput.click();
-      },
-    });
-    var removeBtn = el('button', {
-      type: 'button',
-      className: 'btn btn-sm btn-danger',
-      textContent: 'Remove',
-      onClick: function () {
-        urlInput.value = '';
-        updatePreview('');
-        uploadBtn.textContent = 'Upload Image';
-      },
-    });
-
     var controls = el('div', { className: 'image-uploader-controls' }, [
-      el('div', { className: 'image-uploader-btns' }, [uploadBtn, removeBtn, fileInput]),
+      el('div', { className: 'image-uploader-btns' }, [uploadBtn, cropBtn, removeBtn, fileInput]),
       urlInput,
       hintEl,
     ]);
@@ -429,7 +771,8 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      if (!confirmModal.hidden) closeConfirm();
+      if (cropModal && !cropModal.hidden) closeCropper();
+      else if (!confirmModal.hidden) closeConfirm();
       else if (!editorModal.hidden) closeEditor();
     }
   });
@@ -620,6 +963,7 @@
   function renderProfileForm() {
     document.getElementById('prof-name').value = state.profile.name || '';
     document.getElementById('prof-logo-mark').value = state.meta.logoMark || 'PK';
+    document.getElementById('prof-portrait-caption').value = state.profile.portraitCaption || '';
     document.getElementById('prof-status').value = state.profile.statusPill || '';
     document.getElementById('prof-prompt').value = state.profile.promptText || 'whoami';
     document.getElementById('prof-bio').value = state.profile.bio || '';
@@ -632,11 +976,12 @@
     mount.innerHTML = '';
     profileAvatarUploader = createImageUploader({
       value: state.profile.avatarUrl || '',
-      avatar: true,
-      maxWidth: 480,
-      quality: 0.84,
+      portrait: true,
+      aspectRatio: 0.8,
+      maxWidth: 900,
+      quality: 0.85,
       placeholder: 'profile.jpg or image URL',
-      hint: 'Square photo works best. Automatically resized to 480px.',
+      hint: 'Upload to open the 4:5 portrait cropper, or click Crop anytime. Click Save below to publish.',
     });
     mount.appendChild(profileAvatarUploader.el);
 
@@ -658,9 +1003,14 @@
       showToast('Full Name is required.');
       return;
     }
+    var rawMark = document.getElementById('prof-logo-mark').value.trim().toUpperCase();
+    if (rawMark.length > 3) {
+      showToast('Monogram should be 1–3 characters (e.g., PK).');
+      return;
+    }
     state.profile.name = name;
     state.meta.brandName = name;
-    state.meta.logoMark = document.getElementById('prof-logo-mark').value.trim() || 'PK';
+    state.meta.logoMark = rawMark || getInitials(name);
     state.meta.footerText = document.getElementById('prof-footer').value.trim();
     state.profile.statusPill = document.getElementById('prof-status').value.trim();
     state.profile.promptText = document.getElementById('prof-prompt').value.trim() || 'whoami';
@@ -669,6 +1019,7 @@
     state.profile.linkedinUrl = document.getElementById('prof-linkedin').value.trim();
     state.profile.resumeUrl = document.getElementById('prof-resume').value.trim();
     state.profile.avatarUrl = profileAvatarUploader ? profileAvatarUploader.getValue() : '';
+    state.profile.portraitCaption = document.getElementById('prof-portrait-caption').value.trim();
     state.profile.roles = rolesDraft
       .map(function (r) {
         return r.trim();
@@ -831,6 +1182,7 @@
     mount.innerHTML = '';
     aboutImageUploader = createImageUploader({
       value: state.about.imageUrl || '',
+      aspectRatio: 1.3333,
       maxWidth: 1000,
       quality: 0.82,
       placeholder: 'Optional photo URL or path',
@@ -1351,10 +1703,16 @@
     ]);
     var imgUploader = createImageUploader({
       value: existing ? existing.imageUrl || '' : '',
+      aspectRatio: 1.6,
       maxWidth: 1100,
       quality: 0.82,
       placeholder: 'project-portfolio.png or image URL',
-      hint: '16:10 screenshot recommended. Automatically resized to 1100px wide.',
+      hint: '16:10 screenshot recommended. Click Crop to adjust framing.',
+      onChange: function (val) {
+        if (val) {
+          previewStyleSel.value = 'image';
+        }
+      },
     });
     var shortDescIn = el('textarea', { rows: '3', placeholder: 'Card description shown on Projects page...' });
     shortDescIn.value = existing ? existing.shortDescription || '' : '';
@@ -1498,14 +1856,14 @@
     state.projects.forEach(function (proj, idx) {
       var safeImg = Store.sanitizeUrl(proj.imageUrl || '', true);
       var preview = el('div', { className: 'project-card-preview' });
-      if (safeImg && proj.previewStyle !== 'finder-mock') {
+      if (safeImg) {
         var img = el('img', { src: safeImg, alt: proj.title });
         img.addEventListener('error', function () {
           preview.innerHTML = '';
           preview.appendChild(el('span', { textContent: 'Image unavailable' }));
         });
         preview.appendChild(img);
-      } else if (proj.previewStyle === 'finder-mock') {
+      } else if (proj.previewStyle === 'finder-mock' || proj.enableFinderTool) {
         preview.textContent = 'Built-in GitHub Profile Finder UI Preview';
       } else if (proj.isPlaceholder) {
         preview.textContent = 'Milestone Card · ' + (proj.progressPct || 0) + '%';
@@ -1770,10 +2128,11 @@
     descIn.value = existing ? existing.description || '' : '';
     var imgUploader = createImageUploader({
       value: existing ? existing.imageUrl || '' : '',
-      maxWidth: 640,
+      aspectRatio: 1.7778,
+      maxWidth: 720,
       quality: 0.82,
       placeholder: 'Optional stage image URL',
-      hint: 'Optional small banner shown on the roadmap card.',
+      hint: 'Optional 16:9 banner shown on the roadmap card.',
     });
 
     var form = el('div', { className: 'form-grid' }, [
@@ -1922,6 +2281,7 @@
     mount.innerHTML = '';
     contactImageUploader = createImageUploader({
       value: state.contact.imageUrl || '',
+      aspectRatio: 1.6,
       maxWidth: 800,
       quality: 0.82,
       placeholder: 'Optional contact card image URL',

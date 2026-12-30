@@ -104,9 +104,7 @@
 
     const thumb = createEl('div', 'project-thumb');
     const safeImg = safeUrl(proj.imageUrl || '', true);
-    if (proj.previewStyle === 'finder-mock' || (!safeImg && proj.enableFinderTool)) {
-      thumb.appendChild(buildFinderMock());
-    } else if (safeImg) {
+    if (safeImg) {
       const img = document.createElement('img');
       img.src = safeImg;
       img.alt = `Screenshot of ${proj.title}`;
@@ -118,6 +116,8 @@
       });
       thumb.appendChild(img);
       thumb.appendChild(fallback);
+    } else if (proj.previewStyle === 'finder-mock' || proj.enableFinderTool) {
+      thumb.appendChild(buildFinderMock());
     } else {
       const fallback = createEl('div', 'project-thumb-fallback');
       fallback.style.display = 'flex';
@@ -248,11 +248,21 @@
       };
     });
 
-    // Global navbar & footer branding
+    // Global navbar & footer branding (defensive clamp keeps logoMark crisp)
     const logoMarkEl = document.querySelector('.nav-logo-mark');
     const logoTextEl = document.querySelector('.nav-logo-text');
-    if (logoMarkEl && cmsData.meta.logoMark) logoMarkEl.textContent = cmsData.meta.logoMark;
-    if (logoTextEl && cmsData.meta.brandName) logoTextEl.textContent = cmsData.meta.brandName;
+    const safeMark =
+      cmsData.meta.logoMark && cmsData.meta.logoMark.trim().length <= 4
+        ? cmsData.meta.logoMark.trim().toUpperCase()
+        : 'PK';
+    const safeBrand =
+      cmsData.meta.brandName && cmsData.meta.brandName.trim().length > 3
+        ? cmsData.meta.brandName.trim()
+        : activeOwnerName && activeOwnerName.trim().length > 3
+          ? activeOwnerName.trim()
+          : 'Praveen Kumar U';
+    if (logoMarkEl) logoMarkEl.textContent = safeMark;
+    if (logoTextEl) logoTextEl.textContent = safeBrand;
 
     const footerCopy = document.querySelector('.footer-copy');
     if (footerCopy) {
@@ -282,23 +292,51 @@
 
     // HOME PAGE
     if (page === '' || page === 'index.html') {
-      const avatarBox = document.querySelector('.hero .avatar');
-      if (avatarBox) {
+      const portraitImg = document.getElementById('hero-portrait-img');
+      const portraitFallback = document.getElementById('hero-portrait-fallback');
+      const portraitCaption = document.getElementById('hero-portrait-caption');
+      const initials = cmsData.meta.logoMark || 'PK';
+
+      if (portraitFallback) {
+        const initEl = portraitFallback.querySelector('.portrait-initials');
+        if (initEl) initEl.textContent = initials;
+      }
+
+      if (portraitImg && portraitFallback) {
         const avUrl = safeUrl(cmsData.profile.avatarUrl || '', true);
-        const initials = cmsData.meta.logoMark || 'PK';
-        const img = avatarBox.querySelector('img');
-        const fallback = avatarBox.querySelector('.avatar-fallback');
-        if (fallback) fallback.textContent = initials;
-        if (img) {
-          if (avUrl) {
-            img.src = avUrl;
-            img.alt = activeOwnerName;
-            img.style.display = '';
-            if (fallback) fallback.style.display = '';
-          } else {
-            img.style.display = 'none';
-            if (fallback) fallback.style.display = 'flex';
+        const showFallback = () => {
+          portraitImg.style.display = 'none';
+          portraitFallback.style.display = 'flex';
+        };
+        const showImage = () => {
+          portraitImg.style.display = 'block';
+          portraitFallback.style.display = 'none';
+        };
+
+        portraitImg.onload = showImage;
+        portraitImg.onerror = showFallback;
+
+        if (avUrl) {
+          portraitImg.alt = activeOwnerName;
+          portraitImg.src = avUrl;
+          if (portraitImg.complete && portraitImg.naturalWidth > 0) {
+            showImage();
+          } else if (portraitImg.complete && portraitImg.naturalWidth === 0) {
+            showFallback();
           }
+        } else {
+          showFallback();
+        }
+      }
+
+      if (portraitCaption) {
+        const cap = (cmsData.profile.portraitCaption || '').trim();
+        if (cap) {
+          portraitCaption.textContent = cap;
+          portraitCaption.hidden = false;
+        } else {
+          portraitCaption.textContent = '';
+          portraitCaption.hidden = true;
         }
       }
       const statusPill = document.querySelector('.status-pill');
