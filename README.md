@@ -57,9 +57,9 @@ portfolio/
 I am currently following my MERN Stack development roadmap:
 
 * ✅ HTML
-* 🔄 CSS
-* ⏳ JavaScript
-* ⏳ React.js
+* ✅ CSS
+* ✅ JavaScript
+* 🔄 React.js
 * ⏳ Node.js
 * ⏳ Express.js
 * ⏳ MongoDB
